@@ -21,7 +21,7 @@ const parId=id=>tout().find(c=>c.id===id);
 const etat=(id,n)=>((S.comp[id]||{})[n])||null;
 
 /* ───────── typographie française ───────── */
-const typo=h=>String(h).replace(/(^|>)([^<]+)/g,(m,a,t)=>a+t
+const typo=h=>String(h).replace(/(^|<[^>]*>)([^<]+)/g,(m,a,t)=>/lang="en"/.test(a)?m:a+t
   .replace(/ ([:;!?»])/g,"\u202F$1").replace(/« /g,"«\u202F").replace(/([^\s\u202F(«>])([;!?])(?=\s|$|<)/g,"$1\u202F$2")
   .replace(/'/g,"’"));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -91,7 +91,7 @@ ${MAT.filter(m=>m.L().length).map(m=>`<button class="matiere m-${m.k}" data-go="
 <p style="text-align:center;margin-top:28px"><button class="lien-btn" data-go="#/parent">Espace parent</button></p>`);}
 
 /* ───────── matière ───────── */
-function matiere(m){const M=matDe(m),L=M.L();cadre(M.nom,true);let dom="",h="";
+function matiere(m){const M=matDe(m),doms=[...new Set(M.L().map(c=>c.dom))],L=M.L().slice().sort((x,y)=>doms.indexOf(x.dom)-doms.indexOf(y.dom));cadre(M.nom,true);let dom="",h="";
   for(const c of L){if(c.dom!==dom){dom=c.dom;h+=`<div class="dom">${typo(dom)}</div>`;}h+=lienComp(Object.assign({m},c),c.etages.map(e=>e.c).join(" · "));}
   main.innerHTML=`<p class="petit">${typo("Chaque compétence est vue une seule fois, en entier, en trois étages : Pour démarrer, Plus loin, Expert. Les pastilles se colorent quand un étage est maîtrisé.")}</p>`+h;}
 
@@ -136,7 +136,7 @@ function lancer(qs,opt){let i=0,bons=0,combo=0,maxCombo=0,nbRem=0;const res=[];c
     main.innerHTML=`<div class="jeu-haut"><div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="${qs.length}" aria-valuenow="${i}"><span style="width:${i/qs.length*100}%"></span></div><span class="combo" aria-live="polite">${combo>=2?"🔥×"+combo:""}</span></div>
 ${q.remede?`<p class="remede-tag">🛠️ Exercice coup de pouce</p>`:""}<div class="carte${q.remede?" remede":""}"><p class="petit">${i+1} / ${qs.length}${qs.some(x=>x.comp!==qs[0].comp)?" · "+typo(parId(q.comp).titre):""} <button class="lien-btn" id="ecoute" aria-label="Écouter la question" style="float:right;padding:0 0 0 8px;text-decoration:none">🔊</button></p>
 <div class="question" id="qq">${typo(q.q)}</div>
-${q.type==="choix"?`<div class="choix" id="ch">${q.choix.map(x=>`<button data-v="${esc(x)}">${typo(esc(x))}</button>`).join("")}</div>`:
+${q.type==="choix"?`<div class="choix" id="ch">${q.choix.map(x=>(/^[A-Za-z0-9'’ ,.!?]+$/.test(x)&&q.comp&&q.comp.startsWith("e-")?`<button data-v="${esc(x)}" lang="en">${esc(x)}</button>`:`<button data-v="${esc(x)}">${typo(esc(x))}</button>`)).join("")}</div>`:
 `<div class="saisie"><div class="ecran vide" id="ecran" aria-live="polite"></div>${q.unite?`<span class="unite">${esc(q.unite)}</span>`:""}</div>
 <div class="clavier" id="kb">${["7","8","9","4","5","6","1","2","3"].map(k=>`<button data-k="${k}">${k}</button>`).join("")}<button data-k="${q.clavier==="dec"?",":"⌫"}" aria-label="${q.clavier==="dec"?"virgule":"effacer"}">${q.clavier==="dec"?",":"⌫"}</button><button data-k="0">0</button><button data-k="ok" class="ok" aria-label="Valider">✓</button>${q.clavier==="dec"?`<button data-k="⌫" aria-label="effacer" style="grid-column:span 3">⌫ Effacer</button>`:""}</div>`}
 <div id="fb"></div></div>`;

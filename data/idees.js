@@ -45,3 +45,31 @@ CIRE.idees={
 "f-comprendre":[["Je repère qui, où, quand, quoi","qui|ou|quand|quoi|personnage"],["Je comprends ce que l'auteur ne dit pas (je déduis)","dedui|implicite|ne dit pas|indice"],["Je relis si je ne comprends pas","reli|relire"]],
 "f-ecrire":[["Je fais un plan","plan|idee"],["J'écris un brouillon","brouillon"],["Je relis et je corrige","reli|corrig"]]
 };
+
+Object.assign(CIRE.idees,{
+"s-matiere":[["Trois états : solide, liquide, gaz","solide+liquide|gaz"],["Les changements d'état : fusion, condensation…","fusion|fond|condens|evapor|solidif|gel"],["La masse se conserve","masse|poids+conserv|meme|pareil"]],
+"s-energie":[["Il faut de l'énergie pour bouger, chauffer, éclairer","energie"],["Renouvelable : ne s'épuise pas (soleil, vent)","renouvelable|soleil|vent"],["Le circuit doit être fermé","circuit|ferme|pile"]],
+"s-vivant":[["On classe selon ce que les êtres possèdent","possed|ont|attribut|poil|plume"],["Les vertébrés ont un squelette intérieur","vertebre|squelette"],["Tous les êtres vivants sont faits de cellules","cellule"]],
+"s-corps":[["Les muscles font bouger les os","muscle"],["Manger équilibré et boire de l'eau","manger|aliment|equilibr|eau"],["Dormir et bouger sont importants","dormir|sommeil|sport|bouger"]],
+"s-environnement":[["La flèche veut dire « est mangé par »","fleche|mange"],["Les plantes produisent, les animaux consomment","plante|producteur|consomm"],["Les décomposeurs recyclent","decompos|ver|recycl"]],
+"s-terre":[["La Terre tourne sur elle-même en 24 h : jour et nuit","24|jour+nuit|tourne"],["Elle tourne autour du Soleil en un an","an|365|autour du soleil"],["L'axe penché donne les saisons","saison|penche|axe"]],
+"s-objets":[["Un objet répond à un besoin","besoin|fonction|sert"],["Il est fait de matériaux","materiau|bois|metal|plastique|verre"],["On choisit le matériau pour ses qualités","qualite|leger|solide|transparent|choisi"]],
+"s-numerique":[["Un programme = des instructions dans l'ordre","instruction|ordre|algorithme"],["Une boucle répète","boucle|repet"],["Une condition : si… alors","si|condition"]],
+"h-temps":[["Sur la frise, le plus ancien est à gauche","gauche|ancien|frise"],["Un siècle = 100 ans","100|cent|siecle"],["Pour trouver le siècle : centaines + 1","centaine|plus un|ajoute"]],
+"h-origines":[["Au Néolithique, on cultive et on élève","neolithique|agricult|cultiv|eleve"],["En −52, César bat Vercingétorix à Alésia","alesia|cesar|vercingetorix|52"],["La Gaule devient romaine","romain|romanis"]],
+"h-rois":[["Charlemagne empereur en 800","charlemagne|800"],["François Ier et la Renaissance (1515)","francois|1515|renaissance|marignan"],["Louis XIV, monarchie absolue, Versailles","louis|versailles|absolu"]],
+"h-revolution":[["14 juillet 1789 : prise de la Bastille","bastille|1789|14 juillet"],["Déclaration des droits : libres et égaux","declaration|libre|egaux|droit"],["Napoléon empereur en 1804, Code civil","napoleon|1804|code"]],
+"h-republique":[["1848 : vote de tous les hommes","1848|hommes|suffrage"],["Jules Ferry : école gratuite, laïque, obligatoire","ferry|gratuite|laique|obligatoire"],["1944 : vote des femmes","1944|femme"]],
+"h-industrie":[["La machine à vapeur au charbon","vapeur|charbon"],["Usines et ouvriers","usine|ouvrier|mine"],["Exode rural vers les villes","exode|ville|campagne"]],
+"h-guerres":[["1914-1918 : Première Guerre mondiale","1914|1918|premiere|poilu|tranchee"],["1939-1945 : Seconde Guerre mondiale","1939|1945|seconde|nazi|shoah"],["Après, l'Europe construit la paix","europe|paix|union"]],
+"g-reperes":[["Titre, légende, échelle","legende|echelle|titre"],["Le nord est en haut","nord+haut"],["Les points cardinaux : nord, sud, est, ouest","sud|est|ouest|cardinaux"]],
+"g-habiter":[["Habiter, c'est se loger, travailler, se cultiver","loger|travaill|cultiv|habiter"],["Ville dense, campagne peu dense","ville|campagne|dense|rural"],["Mieux habiter : écoquartier","ecoquartier|nature|velo|environnement"]],
+"g-monde":[["Ce qu'on consomme est produit et transporté","transport|bateau|camion|produit"],["Internet passe par des câbles","cable|internet"],["La population est mal répartie","population|reparti|desert|asie"]],
+"e-saluer":[["Hello pour dire bonjour","hello|hi"],["My name is… pour dire son prénom","name|my name"],["I'm ten pour dire son âge","ten|old|i m"]],
+"e-nombres":[["Compter : one, two, three…","one|two|three"],["Les jours : Monday…","monday|tuesday|jour"],["L'heure : o'clock","clock|time|heure"]],
+"e-vocab":[["Les couleurs : red, blue…","red|blue|green|couleur"],["L'adjectif se met avant le nom","avant"],["Il ne prend jamais de s","jamais|pas de s|ne change"]],
+"e-famille":[["mother, father, sister, brother","mother|father|sister|brother|mum|dad"],["I have got… / he has got…","have got|has got|has|have"],["He is tall, she is short","tall|short|is"]],
+"e-gouts":[["I like / I don't like","like"],["I can / I can't","can"],["She likes avec un s","likes|s"]],
+"e-routine":[["It's sunny, rainy…","sunny|rainy|cloudy|weather|temps"],["I get up, I go to school","get up|go to school|school"],["She gets up avec un s","gets|goes|s"]],
+"e-culture":[["Londres est la capitale du Royaume-Uni","londres|london"],["On parle anglais dans de nombreux pays","pays|etats unis|canada|australie"],["Fêtes : Halloween, Christmas","halloween|christmas|noel"]]
+});

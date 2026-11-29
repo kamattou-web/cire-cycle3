@@ -1,6 +1,6 @@
 # Cire · Cycle 3
 
-Tout le programme du **CM1 à la 6e** (cycle 3), en leçons courtes et en jeux. Gratuit, sans compte, hors ligne.
+Le programme du **CM1 à la 6e** (cycle 3) en maths, français, sciences et technologie, histoire-géographie et anglais, en leçons courtes et en jeux. Gratuit, sans compte, hors ligne.
 
 **Ouvrir l'application :** https://kamattou-web.github.io/cire-cycle3/
 
@@ -12,10 +12,14 @@ Tout le programme du **CM1 à la 6e** (cycle 3), en leçons courtes et en jeux. 
 - **Des exemples de la vie de tous les jours**, adaptés aux 9-11 ans.
 - **Photo des devoirs.** On photographie le cahier de textes ou la leçon : l'application lit le texte sur l'appareil et propose la bonne leçon et les bons jeux.
 - **Lecture à voix haute** de chaque leçon et de chaque question.
+- **Diagnostic des erreurs** : une erreur typique (dénominateurs additionnés, décimal « plus long donc plus grand », homophones…) est expliquée et suivie d'un exercice coup de pouce.
+- **Explique à ton compagnon** : l'enfant explique la règle à voix haute ; l'enregistrement reste sur l'appareil.
+- **Missions de la vraie vie** qui mélangent plusieurs compétences.
+- **Synchronisation iPad ↔ téléphone** sans serveur, par code QR ou fichier, avec fusion des progrès.
 - **Espace parent** : séances, acquis, points fragiles, bilan à partager.
 
 Méthode pédagogique : CIRE-DESIGN (Compréhension · Intervalles · Récupération · Espacement).
-Référence : programmes de français et de mathématiques du cycle 3, BO n° 16 du 17 avril 2025 (Éduscol).
+Références : français et mathématiques, BO n° 16 du 17 avril 2025 ; sciences et technologie, histoire-géographie, langues vivantes : programmes du cycle 3 en vigueur (BO n° 31 du 30 juillet 2020).
 
 ## Installer sur iPad ou iPhone
 
@@ -29,4 +33,4 @@ Aucun compte, aucun serveur, aucune publicité, aucun traqueur. Le prénom, les 
 
 ## Licences
 
-Code et contenus : licence MIT. Reconnaissance de texte : [Tesseract.js](https://github.com/naptha/tesseract.js) (Apache 2.0) et le modèle français `tessdata_fast` (Apache 2.0).
+Code et contenus : licence MIT. Codes QR : qrcode-generator (MIT) et jsQR (Apache 2.0). Reconnaissance de texte : [Tesseract.js](https://github.com/naptha/tesseract.js) (Apache 2.0) et le modèle français `tessdata_fast` (Apache 2.0).
