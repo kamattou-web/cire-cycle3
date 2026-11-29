@@ -34,3 +34,8 @@ Aucun compte, aucun serveur, aucune publicité, aucun traqueur. Le prénom, les 
 ## Licences
 
 Code et contenus : licence MIT. Codes QR : qrcode-generator (MIT) et jsQR (Apache 2.0). Reconnaissance de texte : [Tesseract.js](https://github.com/naptha/tesseract.js) (Apache 2.0) et le modèle français `tessdata_fast` (Apache 2.0).
+
+## Fiches de révision et mises à jour
+- Une fiche de révision par leçon (bouton « Ma fiche de révision » dans chaque leçon, et « Les fiches de révision » dans chaque matière). Affichage dans l'appli, impression, PDF et Word (.docx) fabriqués sur l'appareil, hors ligne. Option grands caractères.
+- Réglages › « Mettre à jour » : cherche la nouvelle version, la télécharge, garde une copie locale des progrès avant de l'installer (3 dernières copies, restaurables). Un bandeau prévient quand une nouvelle version est prête.
+- Bibliothèques et polices embarquées : pdfmake (licence MIT, `lib/pdfmake-LICENSE.txt`), Libertinus (SIL Open Font License 1.1, `lib/polices/OFL.txt`), DejaVu Sans en secours pour quelques symboles (`lib/polices/DejaVu-LICENSE.txt`).
