@@ -238,7 +238,7 @@ CIRE.francais = [
   cles:["plus-que-parfait","conditionnel","conditionnel présent","impératif","impératif présent","ordre","si j'étais","j'avais","futur antérieur","subjonctif"],
   accroche:"« Range ta chambre ! » « Si j'avais des ailes, je volerais. » Ces temps servent à donner des ordres, à raconter avant, ou à imaginer.",
   etages:[
-  {t:"Pour démarrer", c:"CM2", h:`<p>L'<b>impératif</b> donne un ordre ou un conseil, sans sujet, à 3 personnes : <b>chante</b>, <b>chantons</b>, <b>chantez</b>. Pas de s à « chante » (verbes en -er). Être : sois, soyons, soyez. Avoir : aie, ayons, ayez.</p>`},
+  {t:"Pour démarrer", c:"6e", h:`<p>L'<b>impératif</b> donne un ordre ou un conseil, sans sujet, à 3 personnes : <b>chante</b>, <b>chantons</b>, <b>chantez</b>. Pas de s à « chante » (verbes en -er). Être : sois, soyons, soyez. Avoir : aie, ayons, ayez.</p>`},
   {t:"Plus loin", c:"CM2", h:`<p><b>Plus-que-parfait</b> = auxiliaire à l'<b>imparfait</b> + participe passé : j'<b>avais</b> fini, il <b>était</b> parti. Il raconte une action passée <b>avant</b> une autre action passée.</p>`},
   {t:"Expert", c:"6e", h:`<p><b>Conditionnel présent</b> = radical du futur + terminaisons de l'imparfait : je chanter<b>ais</b>, nous chanter<b>ions</b>. Souhait, politesse ou condition : « Je <b>voudrais</b> un verre d'eau. »</p><p>Avec « si » + imparfait, on met le conditionnel : « Si j'<b>avais</b> le temps, je <b>viendrais</b>. » Jamais de conditionnel juste après le « si » de condition.</p><p>En 6e on découvre aussi le <b>futur antérieur</b> (j'aurai fini) et le <b>subjonctif présent</b> des verbes fréquents (il faut que je sois, que j'aie, que je fasse).</p>`}],
   retiens:"Impératif : sans sujet. Plus-que-parfait : j'avais + participe. Conditionnel : futur + -ais.",

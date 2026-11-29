@@ -1,6 +1,6 @@
 /* Cire · Cycle 3 : service worker. Le site kamattou-web.github.io héberge d'autres applications :
    on ne supprime que nos propres caches (préfixe "cire-c3-"). */
-const VERSION="6.0.0";
+const VERSION="6.0.1";
 const V="cire-c3-app-"+VERSION;
 const OCR="cire-c3-ocr-v1";
 const FILES=["./","index.html","style.css","app.js","data/maths.js","data/jeux-maths.js","data/francais.js","data/idees.js","data/diagnostic.js","data/missions.js","data/sciences.js","data/histgeo.js","data/anglais.js","data/fiches.js","lib/fiches-lib.js","lib/maj.js","lib/pdfmake.min.js","lib/polices/LibertinusSans-Regular.otf","lib/polices/LibertinusSans-Bold.otf","lib/polices/LibertinusSans-Italic.otf","lib/polices/DejaVuSans-secours.ttf","lib/qrgen.js","lib/jsQR.js","manifest.webmanifest","icon-192.png","icon-512.png","icon-maskable-512.png","apple-touch-icon.png","favicon.png"];
