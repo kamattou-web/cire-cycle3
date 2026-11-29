@@ -10,9 +10,9 @@ CIRE.francais = [
   accroche:"Chaque mot a un métier, comme les joueurs d'une équipe : le nom désigne, le verbe agit, l'adjectif décrit.",
   etages:[
   {t:"Pour démarrer", c:"CM1", h:`<ul><li><b>Nom</b> : désigne une personne, un animal, une chose, une idée (chat, Paris, joie). Nom propre = majuscule.</li><li><b>Déterminant</b> : se place devant le nom (le, une, des, mon, ce).</li><li><b>Adjectif</b> : précise le nom (un chat <i>noir</i>).</li><li><b>Verbe</b> : se conjugue ; il change avec le temps (je chante, je chantais).</li><li><b>Pronom</b> : remplace un nom (il, elle, nous).</li></ul>
-<div class="ex">Astuce : si je peux dire « hier… » ou « demain… » devant, c'est un verbe conjugué.</div>`},
+<div class="ex">Astuce : si je change le temps de la phrase (hier…, demain…) et que le mot change, c'est un verbe conjugué : je chante → hier, je chantais.</div>`},
   {t:"Plus loin", c:"CM2", h:`<ul><li><b>Adverbe</b> : mot invariable qui précise un verbe, un adjectif ou un autre adverbe (vite, très, souvent, hier).</li><li><b>Préposition</b> : petit mot invariable qui relie (à, de, dans, pour, avec, sur, sans).</li><li><b>Conjonction de coordination</b> : relie deux mots ou deux phrases (mais, ou, et, donc, or, ni, car).</li></ul>`},
-  {t:"Expert", c:"6e", h:`<p>Un même mot peut changer de nature selon la phrase : « le <b>dîner</b> » (nom) / « nous allons <b>dîner</b> » (verbe) ; « il court <b>vite</b> » (adverbe).</p><p>Les déterminants se rangent en familles : articles (le, un, du), possessifs (mon, ton, son), démonstratifs (ce, cette, ces).</p>`}],
+  {t:"Expert", c:"6e", h:`<p>Un même mot peut changer de nature selon la phrase : « le <b>dîner</b> » (nom) / « nous allons <b>dîner</b> » (verbe) ; « il parle <b>fort</b> » (adverbe) / « un vent <b>fort</b> » (adjectif).</p><p>Les déterminants se rangent en familles : articles (le, un, du), possessifs (mon, ton, son), démonstratifs (ce, cette, ces).</p>`}],
   retiens:"Pour trouver la nature d'un mot, je me demande quel est son métier dans le groupe.",
   ex:[
   [1,"Quelle est la nature de « chat » dans « Le chat dort » ?","nom",["verbe","adjectif","déterminant"],"« chat » désigne un animal : c'est un nom."],
@@ -52,7 +52,7 @@ CIRE.francais = [
 
 { id:"f-sujet", dom:"Grammaire", icone:"🎯", titre:"Le verbe et son sujet",
   cles:["sujet","verbe","accord sujet verbe","c'est qui","qui est-ce qui","groupe sujet","sujet inversé","accorder le verbe","pronom sujet","groupe verbal"],
-  accroche:"Le sujet, c'est qui fait l'action. Le verbe s'accorde toujours avec lui, comme une ombre qui le suit.",
+  accroche:"Le sujet, c'est ce dont on parle dans la phrase. Le verbe s'accorde toujours avec lui, comme une ombre qui le suit.",
   etages:[
   {t:"Pour démarrer", c:"CM1", h:`<p>Pour trouver le <b>sujet</b>, on encadre par « <b>c'est… qui</b> » : « Les oiseaux chantent » → <i>Ce sont les oiseaux qui</i> chantent.</p><p>Le sujet peut être un nom, un groupe nominal ou un pronom.</p><p>Le verbe <b>s'accorde</b> avec son sujet : il chante / ils chant<b>ent</b>.</p>`},
   {t:"Plus loin", c:"CM2", h:`<p>Le sujet peut être <b>loin</b> du verbe : « Les enfants de ma classe <b>jouent</b>. » (c'est « les enfants » qui jouent, pas « ma classe »).</p><p>Deux sujets au singulier = verbe au pluriel : « Lina et Sami <b>arrivent</b>. »</p>`},
@@ -75,14 +75,14 @@ CIRE.francais = [
   accroche:"« Lina mange. » On peut en dire plus : quoi ? quand ? où ? Les compléments ajoutent les détails.",
   etages:[
   {t:"Pour démarrer", c:"CM1", h:`<p>Le <b>complément du verbe</b> fait partie du groupe verbal : on ne peut ni le déplacer ni (souvent) le supprimer. « Lina mange <b>une pomme</b>. »</p><p>Le <b>complément de phrase</b> (complément circonstanciel) peut être <b>déplacé</b> ou <b>supprimé</b>. Il dit où, quand, comment : « <b>Le matin</b>, Lina mange une pomme. »</p>`},
-  {t:"Plus loin", c:"CM2", h:`<p>Complément d'objet <b>direct</b> (COD) : directement après le verbe (manger <b>quoi ?</b> une pomme).</p><p>Complément d'objet <b>indirect</b> (COI) : introduit par une préposition (parler <b>à qui ?</b> à sa sœur).</p><p>Compléments circonstanciels de <b>lieu</b>, de <b>temps</b>, de <b>manière</b>.</p>`},
+  {t:"Plus loin", c:"CM2", h:`<p>Complément d'objet <b>direct</b> (COD) : construit directement, sans préposition (manger <b>quoi ?</b> une pomme).</p><p>Complément d'objet <b>indirect</b> (COI) : introduit par une préposition (parler <b>à qui ?</b> à sa sœur).</p><p>Compléments circonstanciels de <b>lieu</b>, de <b>temps</b>, de <b>manière</b>.</p>`},
   {t:"Expert", c:"6e", h:`<p><b>Attribut du sujet</b> : après un verbe d'état (être, paraître, sembler, devenir, demeurer, rester), il donne une qualité du sujet : « Ma sœur est <b>gymnaste</b>. » Il s'accorde avec le sujet : « Elles sont <b>contentes</b>. »</p>`}],
   retiens:"Je déplace ou je supprime ? Oui → complément de phrase. Non → complément du verbe.",
   ex:[
   [1,"Dans « Chaque soir, je lis un livre », quel groupe peut être déplacé ?","Chaque soir",["un livre","je","lis"],"« Je lis un livre chaque soir » : « chaque soir » est un complément de phrase."],
   [1,"Dans « Sami mange une glace », « une glace » est…","un complément du verbe",["un complément de phrase","le sujet","un verbe"],"On ne peut pas le déplacer : complément du verbe."],
   [2,"Dans « Je parle à mon frère », « à mon frère » est…","un COI",["un COD","un sujet","un complément de lieu"],"Parler à qui ? Introduit par « à » : COI."],
-  [2,"Dans « Elle regarde un film », « un film » est…","un COD",["un COI","un sujet","un complément de temps"],"Regarde quoi ? Directement après le verbe : COD."],
+  [2,"Dans « Elle regarde un film », « un film » est…","un COD",["un COI","un sujet","un complément de temps"],"Regarde quoi ? Sans préposition : COD."],
   [2,"Dans « Nous jouons dans le jardin », « dans le jardin » indique…","le lieu",["le temps","la manière","l'objet"],"Où ? Complément circonstanciel de lieu."],
   [2,"Dans « Il marche lentement », « lentement » indique…","la manière",["le lieu","le temps","l'objet"],"Comment ? Complément circonstanciel de manière."],
   [2,"Dans « Demain, nous partons », « Demain » indique…","le temps",["le lieu","la manière","le sujet"],"Quand ? Complément circonstanciel de temps."],
@@ -93,7 +93,7 @@ CIRE.francais = [
   cles:["groupe nominal","GN","nom noyau","épithète","complément du nom","expansion du nom","accord dans le groupe nominal","adjectif qualificatif","masculin","féminin","singulier","pluriel","genre","nombre","proposition relative"],
   accroche:"« Un chat » → « un petit chat noir aux yeux verts ». On enrichit le nom, et tout le groupe s'accorde avec lui.",
   etages:[
-  {t:"Pour démarrer", c:"CM1", h:`<p>Le <b>groupe nominal</b> = un déterminant + un nom (le <b>noyau</b>) + parfois un ou des adjectifs.</p><p>Tous les mots du groupe s'accordent avec le nom en <b>genre</b> (masculin/féminin) et en <b>nombre</b> (singulier/pluriel).</p><div class="ex">un grand arbre → des grand<b>s</b> arbre<b>s</b><br>une grand<b>e</b> maison → des grand<b>es</b> maison<b>s</b></div>`},
+  {t:"Pour démarrer", c:"CM1", h:`<p>Le <b>groupe nominal</b> = un déterminant + un nom (le <b>noyau</b>) + parfois un ou des adjectifs.</p><p>Tous les mots du groupe s'accordent avec le nom en <b>genre</b> (masculin/féminin) et en <b>nombre</b> (singulier/pluriel).</p><div class="ex">un arbre vert → des arbre<b>s</b> vert<b>s</b><br>une maison blanche → des maison<b>s</b> blanche<b>s</b></div>`},
   {t:"Plus loin", c:"CM2", h:`<p>On peut enrichir le nom avec un <b>complément du nom</b> (souvent introduit par de, à, en) : un verre <b>à pied</b>, une robe <b>en soie</b>.</p><p>L'adjectif collé au nom est dit <b>épithète</b>.</p>`},
   {t:"Expert", c:"6e", h:`<p>Le nom peut aussi être complété par une <b>proposition relative</b> : le livre <b>que je lis</b>, l'amie <b>qui m'attend</b>.</p><p>Pour accorder, je trouve d'abord le <b>nom noyau</b> : « des pots de confiture <b>vides</b> » (les pots sont vides).</p>`}],
   retiens:"Je trouve le nom noyau, puis j'accorde tout ce qui l'accompagne.",
@@ -101,7 +101,7 @@ CIRE.francais = [
   [1,"Choisis : « des fleurs … »","jolies",["joli","jolie","jolis"],"« fleurs » est féminin pluriel → jolies."],
   [1,"Choisis : « un ballon … »","rond",["ronde","ronds","rondes"],"« ballon » est masculin singulier → rond."],
   [1,"Choisis : « les … voitures »","petites",["petit","petite","petits"],"« voitures » est féminin pluriel → petites."],
-  [1,"Quel est le nom noyau de « la grande tour Eiffel illuminée » ?","tour",["grande","illuminée","la"],"Le mot principal du groupe est « tour »."],
+  [1,"Quel est le nom noyau de « la grande maison illuminée » ?","maison",["grande","illuminée","la"],"Le mot principal du groupe est « maison »."],
   [1,"Choisis : « des chiens … »","gentils",["gentil","gentille","gentilles"],"« chiens » est masculin pluriel → gentils."],
   [2,"Dans « une tasse à café », « à café » est…","un complément du nom",["un adjectif","un COD","un verbe"],"Il complète le nom « tasse » : complément du nom."],
   [2,"Choisis : « une jupe et un pull … »","verts",["vert","verte","vertes"],"Un nom féminin et un masculin → masculin pluriel."],
@@ -177,11 +177,11 @@ CIRE.francais = [
   {t:"Pour démarrer", c:"CM1", h:`<p>Terminaisons pour tous les verbes : -rai, -ras, -ra, -rons, -rez, -ront.</p><p>1er et 2e groupes : on garde l'infinitif entier : je <b>chanter</b>ai, je <b>finir</b>ai.</p><p>Par cœur : je <b>serai</b> (être), j'<b>aurai</b> (avoir), j'<b>irai</b> (aller), je <b>ferai</b> (faire), je <b>viendrai</b>, je <b>pourrai</b>, je <b>verrai</b>, je <b>voudrai</b>.</p>`},
   {t:"Plus loin", c:"CM2", h:`<p>Ne pas oublier le <b>e muet</b> des verbes en -ier, -uer, -ouer : je cri<b>e</b>rai, je jou<b>e</b>rai.</p><p>Verbes en -re : on enlève le e : prendre → je prend<b>rai</b>.</p>`},
   {t:"Expert", c:"6e", h:`<p>Ne pas confondre au son : je chanter<b>ai</b> (futur) / je chanter<b>ais</b> (conditionnel). Astuce : je remplace par « nous » : nous chanterons (futur) / nous chanterions.</p><p>Le <b>futur antérieur</b> (« j'aurai fini ») marque une action terminée avant une autre dans le futur.</p>`}],
-  retiens:"Infinitif + -ai, -as, -a, -ons, -ez, -ont.",
+  retiens:"-rai, -ras, -ra, -rons, -rez, -ront ; verbes en -er et -ir : je garde l'infinitif entier.",
   ex:[
   [1,"Je (chanter) au futur :","chanterai",["chanterais","chantrai","chanterait"],"infinitif + -ai."],
   [1,"Nous (finir) au futur :","finirons",["finissons","finirions","finiront"],"finir + -ons."],
-  [1,"Tu (être) au futur :","seras",["sera","étras","seras-tu"],"tu seras."],
+  [1,"Tu (être) au futur :","seras",["sera","étras","serai"],"tu seras."],
   [1,"Ils (avoir) au futur :","auront",["avront","auraient","aurons"],"ils auront."],
   [1,"Elle (aller) au futur :","ira",["allera","iras","va"],"elle ira."],
   [1,"Vous (faire) au futur :","ferez",["faisez","ferrez","faites"],"vous ferez."],
@@ -195,8 +195,8 @@ CIRE.francais = [
   accroche:"« Hier, j'ai gagné le match ! » Le passé composé raconte une action terminée.",
   etages:[
   {t:"Pour démarrer", c:"CM1", h:`<p>Passé composé = <b>auxiliaire</b> être ou avoir <b>au présent</b> + <b>participe passé</b>.</p><div class="ex">j'<b>ai</b> chanté · tu <b>as</b> fini · il <b>est</b> parti</div><p>Participes passés : 1er groupe en <b>-é</b> (chanté), 2e groupe en <b>-i</b> (fini), 3e groupe variés : pris, fait, dit, venu, vu, été, eu.</p>`},
-  {t:"Plus loin", c:"CM2", h:`<p>La plupart des verbes utilisent <b>avoir</b>. Quelques verbes de mouvement ou de changement prennent <b>être</b> : aller, venir, partir, arriver, entrer, sortir, monter, descendre, naître, mourir, rester, tomber.</p>`},
-  {t:"Expert", c:"6e", h:`<p>Avec <b>être</b>, le participe passé s'accorde avec le sujet : elle est parti<b>e</b>, ils sont venu<b>s</b>.</p><p>Avec <b>avoir</b>, il s'accorde avec le complément d'objet direct placé <b>avant</b> le verbe : « les fleurs que j'ai cueilli<b>es</b> ».</p><p>Pour finir un participe (é, i, u, t, s ?), on le met au féminin : prise → pris, faite → fait.</p>`}],
+  {t:"Plus loin", c:"CM2", h:`<p>La plupart des verbes utilisent <b>avoir</b>. Quelques verbes de mouvement ou d'état prennent <b>être</b> : aller, venir, partir, arriver, entrer, sortir, monter, descendre, naître, mourir, rester, tomber.</p>`},
+  {t:"Expert", c:"6e", h:`<p>Avec <b>être</b>, le participe passé s'accorde avec le sujet : elle est parti<b>e</b>, ils sont venu<b>s</b>.</p><p>Avec <b>avoir</b>, il s'accorde avec le complément d'objet direct placé <b>avant</b> le verbe : « les fleurs que j'ai cueilli<b>es</b> ».</p><p>Pour finir un participe (é, i, u, t, s ?), on le met au féminin : pris → prise (j'entends le s), fait → faite (j'entends le t).</p>`}],
   retiens:"Être ou avoir au présent + participe passé.",
   ex:[
   [1,"J' (manger) au passé composé :","ai mangé",["ai manger","est mangé","ai mangeait"],"j'ai + mangé (1er groupe : -é)."],
@@ -223,9 +223,9 @@ CIRE.francais = [
   [1,"« Il fut » vient du verbe…","être",["faire","finir","avoir"],"il fut : être au passé simple."],
   [1,"« Elle eut » vient du verbe…","avoir",["être","entendre","aller"],"elle eut : avoir au passé simple."],
   [1,"« Il fit » vient du verbe…","faire",["finir","être","fixer"],"il fit : faire au passé simple."],
-  [1,"Lequel est au passé simple ?","il dit",["il disait","il dira","il a dit"],"il dit (dans un récit au passé) : passé simple."],
+  [1,"Lequel est au passé simple ?","il fit",["il faisait","il fera","il a fait"],"il fit : faire au passé simple (au présent : il fait)."],
   [2,"Il (marcher) au passé simple :","marcha",["marchait","marchat","marché"],"Verbe en -er, il → -a."],
-  [2,"Ils (crier) au passé simple :","crièrent",["criaient","crirent","criaient-ils"],"Verbe en -er, ils → -èrent."],
+  [2,"Ils (crier) au passé simple :","crièrent",["criaient","crirent","criarent"],"Verbe en -er, ils → -èrent."],
   [2,"Ils (avoir) au passé simple :","eurent",["avaient","eûrent","urent"],"ils eurent."],
   [2,"Il (finir) au passé simple :","finit",["finissa","finissait","fini"],"2e groupe, il → -it."],
   [2,"Ils (prendre) au passé simple :","prirent",["prenèrent","prendirent","prenaient"],"ils prirent."],
@@ -240,7 +240,7 @@ CIRE.francais = [
   etages:[
   {t:"Pour démarrer", c:"CM2", h:`<p>L'<b>impératif</b> donne un ordre ou un conseil, sans sujet, à 3 personnes : <b>chante</b>, <b>chantons</b>, <b>chantez</b>. Pas de s à « chante » (verbes en -er). Être : sois, soyons, soyez. Avoir : aie, ayons, ayez.</p>`},
   {t:"Plus loin", c:"CM2", h:`<p><b>Plus-que-parfait</b> = auxiliaire à l'<b>imparfait</b> + participe passé : j'<b>avais</b> fini, il <b>était</b> parti. Il raconte une action passée <b>avant</b> une autre action passée.</p>`},
-  {t:"Expert", c:"6e", h:`<p><b>Conditionnel présent</b> = radical du futur + terminaisons de l'imparfait : je chanter<b>ais</b>, nous chanter<b>ions</b>. Souhait, politesse ou condition : « Je <b>voudrais</b> un verre d'eau. »</p><p>Avec « si » + imparfait, on met le conditionnel : « Si j'<b>avais</b> le temps, je <b>viendrais</b>. » Jamais de conditionnel juste après « si ».</p><p>En 6e on découvre aussi le <b>futur antérieur</b> (j'aurai fini) et le <b>subjonctif présent</b> des verbes fréquents (il faut que je sois, que j'aie, que je fasse).</p>`}],
+  {t:"Expert", c:"6e", h:`<p><b>Conditionnel présent</b> = radical du futur + terminaisons de l'imparfait : je chanter<b>ais</b>, nous chanter<b>ions</b>. Souhait, politesse ou condition : « Je <b>voudrais</b> un verre d'eau. »</p><p>Avec « si » + imparfait, on met le conditionnel : « Si j'<b>avais</b> le temps, je <b>viendrais</b>. » Jamais de conditionnel juste après le « si » de condition.</p><p>En 6e on découvre aussi le <b>futur antérieur</b> (j'aurai fini) et le <b>subjonctif présent</b> des verbes fréquents (il faut que je sois, que j'aie, que je fasse).</p>`}],
   retiens:"Impératif : sans sujet. Plus-que-parfait : j'avais + participe. Conditionnel : futur + -ais.",
   ex:[
   [1,"Impératif de « ranger » (tu) :","range",["ranges","rangez","rangé"],"Verbes en -er : pas de s à l'impératif."],
@@ -254,7 +254,7 @@ CIRE.francais = [
   [3,"Je (vouloir) au conditionnel présent :","voudrais",["voudrai","voulais","voulerais"],"radical du futur voudr- + -ais."],
   [3,"Nous (aimer) au conditionnel présent :","aimerions",["aimerons","aimions","aimerrions"],"aimer- + -ions."],
   [3,"Choisis : « Si j'avais un chien, je le … tous les jours. »","promènerais",["promènerai","promenais","promènerait"],"si + imparfait → conditionnel."],
-  [3,"Choisis : « Si tu … plus tôt, tu ne serais pas en retard. »","partais",["partirais","partiras","pars"],"Jamais de conditionnel après « si » : imparfait."]]},
+  [3,"Choisis : « Si tu … plus tôt, tu ne serais pas en retard. »","partais",["partirais","partiras","pars"],"Jamais de conditionnel après le « si » de condition : imparfait."]]},
 
 /* ───────────── ORTHOGRAPHE ───────────── */
 { id:"f-homophones", dom:"Orthographe", icone:"👯", titre:"Les homophones grammaticaux",
@@ -262,7 +262,7 @@ CIRE.francais = [
   accroche:"« Il a » ou « il à » ? Même son, sens différent. Une astuce suffit pour chaque paire.",
   etages:[
   {t:"Pour démarrer", c:"CM1", h:`<ul><li><b>a / à</b> : « a » si je peux dire « avait ». « Il <b>a</b> (avait) un vélo » / « Il va <b>à</b> l'école ».</li><li><b>et / est</b> : « est » si je peux dire « était ».</li><li><b>son / sont</b> : « sont » si je peux dire « étaient ».</li><li><b>on / ont</b> : « ont » si je peux dire « avaient » ; « on » si je peux dire « il ».</li></ul>`},
-  {t:"Plus loin", c:"CM2", h:`<ul><li><b>ou / où</b> : « ou » si je peux dire « ou bien » ; « où » indique le lieu ou le temps.</li><li><b>ces / ses</b> : « ses » = les siens ; « ces » = ceux-là.</li><li><b>ce / se</b> : « se » devant un verbe (il <b>se</b> lave) ; « ce » devant un nom (<b>ce</b> livre).</li><li><b>mes / mais</b> : « mais » si je peux dire « pourtant ».</li></ul>`},
+  {t:"Plus loin", c:"CM2", h:`<ul><li><b>ou / où</b> : « ou » si je peux dire « ou bien » ; « où » indique le lieu ou le temps.</li><li><b>ces / ses</b> : « ses » = les siens ; « ces » = ceux-là.</li><li><b>ce / se</b> : « se » devant un verbe (il <b>se</b> lave) ; « ce » devant un nom (<b>ce</b> livre) ou au sens de « cela » (<b>ce</b> sera bien).</li><li><b>mes / mais</b> : « mais » si je peux dire « pourtant ».</li></ul>`},
   {t:"Expert", c:"6e", h:`<ul><li><b>c'est / s'est</b> : « s'est » devant un participe (il <b>s'est</b> blessé), « c'est » = cela est.</li><li><b>la / là / l'a</b> : « l'a » = l'avait ; « là » = ici.</li><li><b>peu / peut</b> : « peut » = pouvait.</li><li><b>leur / leurs</b> : devant un verbe, « leur » ne prend jamais de s (je <b>leur</b> parle).</li></ul>`}],
   retiens:"Je remplace par l'imparfait (avait, était, étaient, avaient) : si ça marche, c'est le verbe.",
   ex:[
@@ -289,7 +289,7 @@ CIRE.francais = [
   etages:[
   {t:"Pour démarrer", c:"CM1", h:`<p>En général, on ajoute <b>-s</b>. Les noms en -s, -x, -z ne changent pas (un nez, des nez).</p><p>-eau, -au, -eu → <b>-x</b> : des bateau<b>x</b>, des chev<b>eux</b> (sauf bleus, pneus).</p><p>-al → <b>-aux</b> : un cheval, des chevaux (sauf bals, carnavals, festivals).</p>`},
   {t:"Plus loin", c:"CM2", h:`<p>-ou → -ous, sauf <b>7 noms</b> en -oux : bijou, caillou, chou, genou, hibou, joujou, pou.</p><p>-ail → -ails, sauf bail, corail, émail, soupirail, travail, vantail, vitrail → -aux.</p>`},
-  {t:"Expert", c:"6e", h:`<p>Féminins : -er → -ère (léger, légère) ; -eux → -euse ; -f → -ve (neuf, neuve) ; -el → -elle ; -en → -enne.</p><p>Noms composés et couleurs : « des yeux <b>marron</b> » (couleur venant d'un nom → invariable, sauf rose, mauve, pourpre, fauve…).</p>`}],
+  {t:"Expert", c:"6e", h:`<p>Féminins : -er → -ère (léger, légère) ; -eux → -euse ; -f → -ve (neuf, neuve) ; -el → -elle ; -en → -enne.</p><p>Adjectifs de couleur : « des yeux <b>marron</b> » (couleur venant d'un nom → invariable, sauf rose, mauve, pourpre, fauve…).</p>`}],
   retiens:"-al → -aux ; -eau → -eaux ; 7 noms en -ou prennent un x.",
   ex:[
   [1,"un cheval → des …","chevaux",["chevals","chevaus","chevauxs"],"-al → -aux."],
@@ -308,7 +308,7 @@ CIRE.francais = [
   cles:["son","g ge gu","c ç","s ss","m devant m b p","accent","é è ê","lettres muettes","lettre finale muette","orthographe lexicale","dictée","mots invariables","er é ez"],
   accroche:"Pourquoi « pigeon » a un e, et « gâteau » non ? L'orthographe suit des règles qu'on peut apprendre.",
   etages:[
-  {t:"Pour démarrer", c:"CM1", h:`<ul><li><b>m devant m, b, p</b> : ta<b>m</b>bour, e<b>m</b>porter, i<b>m</b>possible (sauf bonbon, bonbonnière, embonpoint).</li><li><b>g</b> : devant e, i, y il fait « je » (girafe) ; pour « gue » on écrit <b>gu</b> (guitare) ; pour « je » devant a, o on écrit <b>ge</b> (pigeon).</li><li><b>c</b> : devant e, i il fait « s » ; devant a, o, u on écrit <b>ç</b> (garçon).</li><li><b>s</b> entre deux voyelles fait « z » (rose) ; pour « s » on double (poisson).</li></ul>`},
+  {t:"Pour démarrer", c:"CM1", h:`<ul><li><b>m devant m, b, p</b> : ta<b>m</b>bour, e<b>m</b>porter, i<b>m</b>possible (sauf bonbon, bonbonnière, embonpoint, néanmoins).</li><li><b>g</b> : devant e, i, y il fait « je » (girafe) ; pour « gue » on écrit <b>gu</b> (guitare) ; pour « je » devant a, o on écrit <b>ge</b> (pigeon).</li><li><b>c</b> : devant e, i il fait « s » ; devant a, o, u on écrit <b>ç</b> (garçon).</li><li><b>s</b> entre deux voyelles fait « z » (rose) ; pour « s » on double (poisson).</li></ul>`},
   {t:"Plus loin", c:"CM2", h:`<p>Lettre finale muette : je la trouve avec un mot de la même famille : grand → grand<b>e</b>, gran<b>d</b>eur ; lait → lai<b>t</b>ier.</p><p>Mots invariables à savoir par cœur : beaucoup, toujours, jamais, souvent, longtemps, aujourd'hui, maintenant, parce que, pendant, depuis…</p>`},
   {t:"Expert", c:"6e", h:`<p>Verbe en -er après une préposition (à, de, pour, sans) ou un autre verbe : infinitif (« Je vais <b>manger</b> »). Astuce : je remplace par « mordre » / « mordu ».</p>`}],
   retiens:"Je cherche un mot de la même famille pour trouver la lettre muette.",
@@ -349,7 +349,7 @@ CIRE.francais = [
   etages:[
   {t:"Pour démarrer", c:"CM1", h:`<p><b>Synonymes</b> : mots de sens proche (content, joyeux). <b>Antonymes</b> : mots de sens contraire (grand, petit).</p><p>Le <b>dictionnaire</b> range les mots par ordre alphabétique et donne leur nature et leurs sens.</p>`},
   {t:"Plus loin", c:"CM2", h:`<p>Un mot peut avoir plusieurs sens : on choisit celui qui va avec la phrase (une <b>feuille</b> d'arbre, une <b>feuille</b> de papier).</p><p><b>Sens propre</b> (le premier sens) / <b>sens figuré</b> (une image) : « un cœur <b>de pierre</b> ».</p><p>Mot <b>générique</b> : fruit (pour pomme, poire…).</p>`},
-  {t:"Expert", c:"6e", h:`<p>Les <b>niveaux de langue</b> : familier (une bagnole), courant (une voiture), soutenu (une automobile).</p><p>Le <b>champ lexical</b> : tous les mots d'un texte liés à un même thème (mer : vague, sable, marée).</p>`}],
+  {t:"Expert", c:"6e", h:`<p>Les <b>niveaux de langue</b> : familier (un bouquin), courant (un livre), soutenu (un ouvrage).</p><p>Le <b>champ lexical</b> : tous les mots d'un texte liés à un même thème (mer : vague, sable, marée).</p>`}],
   retiens:"Synonyme = même sens ; antonyme = sens contraire.",
   ex:[
   [1,"Un synonyme de « content » :","joyeux",["triste","fâché","fatigué"],"Sens proche."],
@@ -359,7 +359,7 @@ CIRE.francais = [
   [2,"« Il a un cœur d'or » est au sens…","figuré",["propre"],"C'est une image : il est très généreux."],
   [2,"Le mot générique de « tulipe, rose, marguerite » :","fleur",["plante verte","arbre","jardin"],"Ce sont des fleurs."],
   [2,"« Elle a la tête dans les nuages » veut dire…","elle rêvasse",["elle est très grande","elle vole","il pleut"],"Sens figuré : elle est distraite."],
-  [3,"« bagnole » est un mot de niveau…","familier",["courant","soutenu"],"familier : bagnole ; courant : voiture ; soutenu : automobile."],
+  [3,"« bagnole » est un mot de niveau…","familier",["courant","soutenu"],"familier : bagnole ; courant : voiture."],
   [3,"Quel mot n'appartient pas au champ lexical de la mer ?","montagne",["vague","marée","plage"],"La montagne n'est pas liée à la mer."]]},
 
 /* ───────────── LIRE ET ÉCRIRE ───────────── */
@@ -373,8 +373,8 @@ CIRE.francais = [
   retiens:"Qui, où, quand, quoi… et ce que l'auteur ne dit pas.",
   ex:[
   [1,"« Sami enfila son maillot, prit sa serviette et courut vers le bassin. » Où va Sami ?","à la piscine",["à l'école","au cinéma","à la boulangerie"],"Maillot, serviette, bassin : c'est la piscine."],
-  [2,"« Inès rentra trempée et posa son parapluie dans l'entrée. » Quel temps fait-il ?","Il pleut.",["Il fait beau.","Il neige.","Il fait nuit."],"Trempée + parapluie : il pleut (inférence)."],
-  [2,"« Le corbeau, honteux et confus, jura qu'on ne l'y prendrait plus. » Ce texte est…","une fable",["un documentaire","une recette","une lettre"],"Le Corbeau et le Renard, de La Fontaine : une fable."],
+  [2,"« Inès rentra trempée et posa son parapluie dans l'entrée. » Quel temps faisait-il ?","Il pleuvait.",["Il faisait beau.","Il neigeait.","Il faisait nuit."],"Trempée + parapluie : il pleuvait (inférence)."],
+  [2,"« Le Corbeau, honteux et confus, jura, mais un peu tard, qu'on ne l'y prendrait plus. » Ce texte est…","une fable",["un documentaire","une recette","une lettre"],"Le Corbeau et le Renard, de La Fontaine : une fable."],
   [2,"« Mamie souffla les bougies sous les applaudissements. » Que fête-t-on ?","un anniversaire",["Noël","un mariage","la rentrée"],"Bougies soufflées : anniversaire."],
   [3,"Dans « Je m'appelle Léo, j'ai dix ans et j'ai peur du noir », qui raconte ?","le narrateur, Léo",["l'auteur, forcément","un inconnu","le lecteur"],"Le narrateur dit « je » : c'est Léo, qui n'est pas forcément l'auteur."]]},
 

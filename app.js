@@ -24,6 +24,7 @@ const etat=(id,n)=>((S.comp[id]||{})[n])||null;
 const typo=h=>String(h).replace(/(^|<[^>]*>)([^<]+)/g,(m,a,t)=>/lang="en"/.test(a)?m:a+t
   .replace(/ ([:;!?»])/g,"\u202F$1").replace(/« /g,"«\u202F").replace(/([^\s\u202F(«>])([;!?])(?=\s|$|<)/g,"$1\u202F$2")
   .replace(/'/g,"’"));
+const affRep=q=>{let r=String(q.rep);if(/^-?\d+(,\d+)?$/.test(r)){let [e,d]=r.split(",");e=e.replace(/\B(?=(\d{3})+(?!\d))/g,"\u202F");if(q.unite==="€"&&d&&d.length===1)d+="0";r=d?e+","+d:e;}return r;};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 /* ───────── réglages visuels ───────── */
@@ -145,7 +146,7 @@ ${q.type==="choix"?`<div class="choix" id="ch">${q.choix.map(x=>(/^[A-Za-z0-9'�
     const repondre=v=>{const ok=norm(v)===norm(q.rep);if(ok){bons++;combo++;maxCombo=Math.max(maxCombo,combo);son("bon");}else{combo=0;son("ko");}
       res.push({comp:q.comp,et:q.et,ok});
       let dg=null;if(!ok){dg=diagnostiquer(q,v);if(dg){noterErreur(q.comp,dg.cle);if(nbRem<2){const r=remediation(q,dg);if(r){nbRem++;qs.splice(i+1,0,r);}}}}
-      $("#fb").innerHTML=typo(`<div class="retour-msg ${ok?"bon":"faux"}"><b>${ok?U.P(["Bravo !","Exact !","Bien joué !","Parfait !","Yes !"]):"Pas tout à fait…"}</b>${ok?"":`La bonne réponse : <b style="display:inline">${esc(q.rep)}${q.unite?" "+esc(q.unite):""}</b><br>`}${q.expl}</div>${dg?`<div class="diag"><b>🔍 ${esc(dg.titre||"Je vois d'où vient l'erreur")}</b>${dg.msg}${qs[i+1]&&qs[i+1].remede?`<br><span class="petit">Juste après : un petit exercice pour régler ça.</span>`:""}</div>`:""}<p style="margin-top:12px"><button class="gros-btn primaire" id="suiv">${i+1<qs.length?"Continuer →":"Voir mon score"}</button></p>`);
+      $("#fb").innerHTML=typo(`<div class="retour-msg ${ok?"bon":"faux"}"><b>${ok?U.P(["Bravo !","Exact !","Bien joué !","Parfait !","Yes !"]):"Pas tout à fait…"}</b>${ok?"":`La bonne réponse : <b style="display:inline">${esc(affRep(q))}${q.unite?"\u00A0"+esc(q.unite):""}</b><br>`}${q.expl}</div>${dg?`<div class="diag"><b>🔍 ${esc(dg.titre||"Je vois d'où vient l'erreur")}</b>${dg.msg}${qs[i+1]&&qs[i+1].remede?`<br><span class="petit">Juste après : un petit exercice pour régler ça.</span>`:""}</div>`:""}<p style="margin-top:12px"><button class="gros-btn primaire" id="suiv">${i+1<qs.length?"Continuer →":"Voir mon score"}</button></p>`);
       $("#suiv").focus();$("#suiv").onclick=()=>{i++;if(i<qs.length)affiche();else bilan();};$("#fb").scrollIntoView({block:"nearest",behavior:"smooth"});return ok;};
     if(q.type==="choix"){$("#ch").onclick=e=>{const b=e.target.closest("button");if(!b||$("#ch").dataset.fait)return;$("#ch").dataset.fait=1;const ok=repondre(b.dataset.v);b.classList.add(ok?"bon":"faux");if(!ok)[...$("#ch").children].forEach(x=>{if(norm(x.dataset.v)===norm(q.rep))x.classList.add("bon");});};}
     else{const ec=$("#ecran");let fini=false;const maj=()=>{ec.textContent=saisi;ec.classList.toggle("vide",!saisi);};

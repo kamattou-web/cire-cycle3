@@ -119,7 +119,7 @@ CIRE.maths = [
   cles:["multiple","multiples","diviseur","diviseurs","divisible","critère de divisibilité","nombre pair","nombre impair","table de"],
   accroche:"Des œufs vendus par boîtes de 6 : tu peux en acheter 6, 12, 18… jamais 10. Ce sont les multiples de 6.",
   etages:[
-  {t:"Pour démarrer", c:"CM1", h:`<p>Les <b>multiples</b> de 4 sont les nombres de la table de 4 : 0, 4, 8, 12, 16…</p>
+  {t:"Pour démarrer", c:"CM1", h:`<p>Les <b>multiples</b> de 4 sont 0, 4, 8, 12, 16… : on les obtient en multipliant 4 par n'importe quel nombre entier, même au-delà de la table.</p>
 <p>Un nombre <b>pair</b> est un multiple de 2 : il finit par 0, 2, 4, 6 ou 8.</p>`},
   {t:"Plus loin", c:"CM2", h:`<p>Si 24 est un multiple de 6, alors 6 est un <b>diviseur</b> de 24 : la division tombe juste (reste 0).</p>
 <p>Multiples de 5 : finissent par 0 ou 5. Multiples de 10 : finissent par 0.</p>`},

@@ -28,7 +28,7 @@ C.missions=[
   return {intro:`Tu pars en vacances en avion avec ta famille. Le vol décolle à <b>${hm(dep)}</b> et dure <b>${Math.floor(du/60)} h ${String(du%60).padStart(2,"0")}</b>. La valise pèse <b>${vali} kg</b> et la compagnie accepte <b>${limite} kg</b> au maximum. L'avion va parcourir <b>${N(km)} km</b>.`,rappel:`🛫 Départ ${hm(dep)} · vol ${Math.floor(du/60)} h ${String(du%60).padStart(2,"0")} · valise ${vali} kg (max ${limite} kg)`,etapes:[
   {comp:"m-durees",et:2,q:choix(`À quelle heure l'avion atterrit-il ?`,hm(dep+du),[hm(dep+du+60),hm(dep+du-20),`${Math.floor((dep+du)/60)} h ${String((dep+du)%60+(((dep%60)+(du%60))>=60?40:10)).padStart(2,"0")}`],`${hm(dep)} + ${Math.floor(du/60)} h ${du%60} min : on ajoute les heures, puis les minutes (60 min = 1 h) → ${hm(dep+du)}.`)},
   {comp:"m-durees",et:1,q:saisie(`Le vol dure combien de <b>minutes</b> en tout ?`,du,`${Math.floor(du/60)} × 60 + ${du%60} = ${du} min.`,{unite:"min"})},
-  {comp:"m-addsous",et:1,q:saisie(`Combien de kilos peux-tu encore ajouter dans la valise ?`,limite-vali,`${limite} − ${vali} = ${limite-vali} kg.`,{unite:"kg"})},
+  {comp:"m-addsous",et:1,q:saisie(`Combien de kilogrammes peux-tu encore ajouter dans la valise ?`,limite-vali,`${limite} − ${vali} = ${limite-vali} kg.`,{unite:"kg"})},
   {comp:"m-masses",et:1,q:saisie(`Ton sac à dos pèse <b>${sac} kg</b>. Combien de <b>grammes</b> ?`,sac*1000,`1 kg = 1 000 g → ${N(sac*1000)} g.`,{unite:"g"})},
   {comp:"m-longueurs",et:2,q:saisie(`${N(km)} km, cela fait combien de <b>mètres</b> ?`,km*1000,`1 km = 1 000 m → ${N(km*1000)} m.`,{unite:"m"})}]};}},
 {id:"jardin",icone:"🌱",titre:"Le potager de l'école",sous:"Périmètre, aire, fractions, multiplication",creer(){
@@ -37,7 +37,7 @@ C.missions=[
   {comp:"m-longueurs",et:1,q:saisie(`Quelle longueur de clôture faut-il ?`,2*(L+l),`Périmètre = ${L} + ${l} + ${L} + ${l} = ${2*(L+l)} m.`,{unite:"m"})},
   {comp:"m-aires",et:2,q:saisie(`Quelle est l'aire du potager ?`,L*l,`Aire = ${L} × ${l} = ${L*l} m².`,{unite:"m²"})},
   {comp:"m-multiplication",et:1,q:saisie(`La clôture coûte <b>${prix} € le mètre</b>. Combien pour tout le tour ?`,2*(L+l)*prix,`${2*(L+l)} × ${prix} = ${2*(L+l)*prix} €.`,{unite:"€"})},
-  {comp:"m-fractions",et:3,q:saisie(`On plante des tomates sur <b>1/${fr}</b> de la surface. Combien de m² ? (arrondi à l'unité si besoin)`,Math.round(L*l/fr),`${L*l} ÷ ${fr} = ${N(L*l/fr)}${Number.isInteger(L*l/fr)?"":" ≈ "+Math.round(L*l/fr)} m².`,{unite:"m²"})},
+  {comp:"m-fractions",et:3,q:saisie(`On plante des tomates sur <b>1/${fr}</b> de la surface. Combien de m² ?`,N(L*l/fr),`${L*l} ÷ ${fr} = ${N(L*l/fr)} m².`,{clavier:"dec",unite:"m²"})},
   {comp:"m-angles",et:1,q:choix(`Les coins du potager rectangulaire sont des angles…`,"droits",["aigus","obtus"],`Un rectangle a 4 angles droits.`)}]};}},
 {id:"anniv",icone:"🎂",titre:"La fête d'anniversaire",sous:"Division, reste, multiples, durées",creer(){
   const inv=R(7,12);const bonbons=inv*R(4,7)+R(1,inv-1);const pizzas=P([3,4,5]);const debut=14*60+P([0,30]);const duree=P([150,165,180,195]);
@@ -54,6 +54,6 @@ C.missions=[
   {comp:"m-decimaux",et:1,q:choix(`Quelle est l'étape la plus longue ?`,N(Math.max(...e)),[...new Set(e.map(x=>N(x)))].filter(x=>x!==N(Math.max(...e))).concat([N(Math.min(...e)/2)]),`On compare les unités, puis les dixièmes.`)},
   {comp:"m-proportionnalite",et:2,q:saisie(`En 2 heures, combien de km marche-t-on ?`,v*2,`${v} km en 1 h, donc ${v} × 2 = ${v*2} km en 2 h.`,{unite:"km"})},
   {comp:"m-masses",et:2,q:saisie(`Chacun emporte <b>${N(eau)} L</b> d'eau. Combien de <b>cL</b> ?`,eau*100,`1 L = 100 cL → ${eau*100} cL.`,{unite:"cL"})},
-  {comp:"m-reperage",et:1,q:choix(`Sur la carte, le refuge est au nord du lac. Pour y aller, tu marches vers…`,"le haut de la carte",["le bas de la carte","la gauche de la carte"],`Sur une carte, le nord est en haut.`)}]};}}
+  {comp:"m-reperage",et:1,q:choix(`Sur la carte, le refuge est au nord du lac. Pour y aller, tu marches vers…`,"le haut de la carte",["le bas de la carte","la gauche de la carte"],`Sur la plupart des cartes, le nord est en haut (vérifie la rose des vents).`)}]};}}
 ];
 })();
