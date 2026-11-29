@@ -1,7 +1,7 @@
 /* Cire · Cycle 3 — Mathématiques
    Une compétence = une seule leçon, vue en entier du CM1 à la 6e, en trois étages.
    Étage 1 « Pour démarrer » (repère CM1), étage 2 « Plus loin » (repère CM2), étage 3 « Expert » (repère 6e).
-   Référence : programme du cycle 3 (BO n° 31 du 30 juillet 2020) et repères annuels de progression. */
+   Référence : programmes de français et de mathématiques du cycle 3, BO n° 16 du 17 avril 2025 (Éduscol). */
 window.CIRE = window.CIRE || {};
 CIRE.maths = [
 /* ───────────── NOMBRES ET CALCULS ───────────── */

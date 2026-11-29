@@ -1,6 +1,6 @@
 /* Cire · Cycle 3 : service worker. Le site kamattou-web.github.io héberge d'autres applications :
    on ne supprime que nos propres caches (préfixe "cire-c3-"). */
-const V="cire-c3-v1-2026-11-29";
+const V="cire-c3-v2-2026-11-29";
 const OCR="cire-c3-ocr-v1";
 const FILES=["./","index.html","style.css","app.js","data/maths.js","data/jeux-maths.js","data/francais.js","manifest.webmanifest","icon-192.png","icon-512.png","icon-maskable-512.png","apple-touch-icon.png","favicon.png"];
 const OCR_FILES=["ocr/tesseract.min.js","ocr/worker.min.js","ocr/tesseract-core-simd-lstm.wasm.js","ocr/tesseract-core-lstm.wasm.js","ocr/fra.traineddata"];

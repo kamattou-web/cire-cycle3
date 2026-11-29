@@ -15,7 +15,7 @@ Tout le programme du **CM1 à la 6e** (cycle 3), en leçons courtes et en jeux. 
 - **Espace parent** : séances, acquis, points fragiles, bilan à partager.
 
 Méthode pédagogique : CIRE-DESIGN (Compréhension · Intervalles · Récupération · Espacement).
-Référence : programme du cycle 3, BO n° 31 du 30 juillet 2020, et repères annuels de progression.
+Référence : programmes de français et de mathématiques du cycle 3, BO n° 16 du 17 avril 2025 (Éduscol).
 
 ## Installer sur iPad ou iPhone
 

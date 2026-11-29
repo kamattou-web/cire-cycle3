@@ -1,6 +1,6 @@
 /* Cire · Cycle 3 — Français
    Une compétence = une seule leçon complète, en trois étages (repères CM1, CM2, 6e).
-   Référence : programme du cycle 3 (BO n° 31 du 30 juillet 2020) et repères annuels de progression.
+   Référence : programmes de français et de mathématiques du cycle 3, BO n° 16 du 17 avril 2025 (Éduscol).
    Exercices : q = question, r = bonne réponse, f = réponses fausses, e = explication, n = étage. */
 window.CIRE = window.CIRE || {};
 CIRE.francais = [
@@ -196,7 +196,7 @@ CIRE.francais = [
   etages:[
   {t:"Pour démarrer", c:"CM1", h:`<p>Passé composé = <b>auxiliaire</b> être ou avoir <b>au présent</b> + <b>participe passé</b>.</p><div class="ex">j'<b>ai</b> chanté · tu <b>as</b> fini · il <b>est</b> parti</div><p>Participes passés : 1er groupe en <b>-é</b> (chanté), 2e groupe en <b>-i</b> (fini), 3e groupe variés : pris, fait, dit, venu, vu, été, eu.</p>`},
   {t:"Plus loin", c:"CM2", h:`<p>La plupart des verbes utilisent <b>avoir</b>. Quelques verbes de mouvement ou de changement prennent <b>être</b> : aller, venir, partir, arriver, entrer, sortir, monter, descendre, naître, mourir, rester, tomber.</p>`},
-  {t:"Expert", c:"6e", h:`<p>Avec <b>être</b>, le participe passé s'accorde avec le sujet : elle est parti<b>e</b>, ils sont venu<b>s</b>.</p><p>Pour finir un participe (é, i, u, t, s ?), on le met au féminin : prise → pris, faite → fait.</p>`}],
+  {t:"Expert", c:"6e", h:`<p>Avec <b>être</b>, le participe passé s'accorde avec le sujet : elle est parti<b>e</b>, ils sont venu<b>s</b>.</p><p>Avec <b>avoir</b>, il s'accorde avec le complément d'objet direct placé <b>avant</b> le verbe : « les fleurs que j'ai cueilli<b>es</b> ».</p><p>Pour finir un participe (é, i, u, t, s ?), on le met au féminin : prise → pris, faite → fait.</p>`}],
   retiens:"Être ou avoir au présent + participe passé.",
   ex:[
   [1,"J' (manger) au passé composé :","ai mangé",["ai manger","est mangé","ai mangeait"],"j'ai + mangé (1er groupe : -é)."],
@@ -207,44 +207,52 @@ CIRE.francais = [
   [2,"Il (aller) au passé composé :","est allé",["a allé","est aller","a été"],"aller se conjugue avec être."],
   [2,"Nous (arriver) au passé composé :","sommes arrivés",["avons arrivé","sommes arriver","avons arrivés"],"arriver se conjugue avec être."],
   [3,"Elles (partir) au passé composé :","sont parties",["sont parti","ont parti","sont partis"],"Avec être, accord avec le sujet (féminin pluriel)."],
-  [3,"Ma sœur (venir) au passé composé :","est venue",["est venu","a venu","est venus"],"Avec être, accord au féminin singulier."]]},
+  [3,"Ma sœur (venir) au passé composé :","est venue",["est venu","a venu","est venus"],"Avec être, accord au féminin singulier."],
+  [3,"Choisis : « Les fleurs que j'ai … »","cueillies",["cueilli","cueillis","cueillie"],"Avec avoir, accord avec le COD placé avant (« que » = les fleurs)."]]},
 
 { id:"f-passe-simple", dom:"Conjugaison", icone:"📜", titre:"Le passé simple",
   cles:["passé simple","il était une fois","conte","récit","il fut","il eut","ils chantèrent","temps du récit"],
   accroche:"« Le loup frappa à la porte. » Le passé simple est le temps des contes et des romans.",
   etages:[
-  {t:"Pour démarrer", c:"CM1", h:`<p>À l'écrit, on le rencontre surtout aux <b>3es personnes</b>.</p><ul><li>1er groupe : il chant<b>a</b>, ils chant<b>èrent</b>.</li><li>2e groupe : il fin<b>it</b>, ils fin<b>irent</b>.</li><li>être : il <b>fut</b>, ils <b>furent</b> · avoir : il <b>eut</b>, ils <b>eurent</b>.</li></ul>`},
-  {t:"Plus loin", c:"CM2", h:`<p>Fréquents : il <b>fit</b>, ils <b>firent</b> (faire) ; il <b>dit</b>, ils <b>dirent</b> ; il <b>prit</b>, ils <b>prirent</b> ; il <b>vint</b>, ils <b>vinrent</b> ; il <b>alla</b>, ils <b>allèrent</b>.</p><p>Dans un récit : l'imparfait pour le décor, le passé simple pour les actions qui font avancer l'histoire.</p>`},
-  {t:"Expert", c:"6e", h:`<p>Toutes les personnes. 1er groupe : -ai, -as, -a, -âmes, -âtes, -èrent. Autres : -is, -is, -it, -îmes, -îtes, -irent, ou -us… (je fus, nous fûmes).</p><p>Piège : je chant<b>ai</b> (passé simple) / je chant<b>ais</b> (imparfait).</p>`}],
+  {t:"Pour démarrer", c:"CM1", h:`<p>En lisant un conte, on le <b>reconnaît</b> : il raconte les actions qui font avancer l'histoire.</p><div class="ex">« Le prince <b>monta</b> sur son cheval et <b>partit</b>. »</div><p>Les plus fréquents : il <b>fut</b> (être), il <b>eut</b> (avoir), il <b>fit</b> (faire), il <b>dit</b> (dire).</p>`},
+  {t:"Plus loin", c:"CM2", h:`<p>On sait l'écrire aux <b>3es personnes</b> :</p><ul><li>verbes en -er : il chant<b>a</b>, ils chant<b>èrent</b>.</li><li>2e groupe : il fin<b>it</b>, ils fin<b>irent</b>.</li><li>être : il fut, ils furent · avoir : il eut, ils eurent · faire : il fit, ils firent · prendre : il prit, ils prirent · venir : il vint, ils vinrent · aller : il alla, ils allèrent.</li></ul><p>Dans un récit : l'imparfait pour le décor, le passé simple pour les actions.</p>`},
+  {t:"Expert", c:"6e", h:`<p>Toutes les personnes. Verbes en -er : -ai, -as, -a, -âmes, -âtes, -èrent. Autres : -is, -is, -it, -îmes, -îtes, -irent, ou -us… (je fus, nous fûmes).</p><p>Piège : je chant<b>ai</b> (passé simple) / je chant<b>ais</b> (imparfait).</p>`}],
   retiens:"il chanta, ils chantèrent ; il finit, ils finirent ; il fut, il eut.",
   ex:[
-  [1,"Il (marcher) au passé simple :","marcha",["marchait","marchat","marché"],"1er groupe, il → -a."],
-  [1,"Ils (crier) au passé simple :","crièrent",["criaient","crièrent-ils","crirent"],"1er groupe, ils → -èrent."],
-  [1,"Elle (être) au passé simple :","fut",["fût","était","fu"],"elle fut."],
-  [1,"Ils (avoir) au passé simple :","eurent",["avaient","eûrent","urent"],"ils eurent."],
-  [1,"Il (finir) au passé simple :","finit",["finissa","finissait","fini"],"2e groupe, il → -it."],
-  [2,"Il (faire) au passé simple :","fit",["faisa","fesait","fut"],"il fit."],
+  [1,"Dans « Le loup frappa à la porte », à quel temps est le verbe ?","passé simple",["imparfait","présent","futur"],"« frappa » : passé simple, le temps des actions du récit."],
+  [1,"« Il fut » vient du verbe…","être",["faire","finir","avoir"],"il fut : être au passé simple."],
+  [1,"« Elle eut » vient du verbe…","avoir",["être","entendre","aller"],"elle eut : avoir au passé simple."],
+  [1,"« Il fit » vient du verbe…","faire",["finir","être","fixer"],"il fit : faire au passé simple."],
+  [1,"Lequel est au passé simple ?","il dit",["il disait","il dira","il a dit"],"il dit (dans un récit au passé) : passé simple."],
+  [2,"Il (marcher) au passé simple :","marcha",["marchait","marchat","marché"],"Verbe en -er, il → -a."],
+  [2,"Ils (crier) au passé simple :","crièrent",["criaient","crirent","criaient-ils"],"Verbe en -er, ils → -èrent."],
+  [2,"Ils (avoir) au passé simple :","eurent",["avaient","eûrent","urent"],"ils eurent."],
+  [2,"Il (finir) au passé simple :","finit",["finissa","finissait","fini"],"2e groupe, il → -it."],
   [2,"Ils (prendre) au passé simple :","prirent",["prenèrent","prendirent","prenaient"],"ils prirent."],
   [2,"Elle (venir) au passé simple :","vint",["venit","venut","venait"],"elle vint."],
   [3,"Nous (chanter) au passé simple :","chantâmes",["chantions","chantames","chantèrent"],"nous chantâmes (accent circonflexe)."],
-  [3,"Je (sauter) au passé simple :","sautai",["sautais","sautait","sautas"],"passé simple : -ai (sans s)."]]},
+  [3,"Je (sauter) au passé simple :","sautai",["sautais","sautait","sautas"],"passé simple : -ai (sans s)."],
+  [3,"Vous (être) au passé simple :","fûtes",["étiez","futes","fûrent"],"vous fûtes."]]},
 
-{ id:"f-autres-temps", dom:"Conjugaison", icone:"🕰️", titre:"Plus-que-parfait, conditionnel, impératif",
-  cles:["plus-que-parfait","conditionnel","conditionnel présent","impératif","impératif présent","ordre","si j'étais","j'avais","rais rait","futur antérieur"],
-  accroche:"« Si j'avais des ailes, je volerais. » Ces temps servent à raconter avant, à imaginer, ou à donner des ordres.",
+{ id:"f-autres-temps", dom:"Conjugaison", icone:"🕰️", titre:"Impératif, plus-que-parfait, conditionnel",
+  cles:["plus-que-parfait","conditionnel","conditionnel présent","impératif","impératif présent","ordre","si j'étais","j'avais","futur antérieur","subjonctif"],
+  accroche:"« Range ta chambre ! » « Si j'avais des ailes, je volerais. » Ces temps servent à donner des ordres, à raconter avant, ou à imaginer.",
   etages:[
-  {t:"Pour démarrer", c:"CM1", h:`<p>L'<b>impératif</b> donne un ordre, sans sujet, à 3 personnes : <b>chante</b>, <b>chantons</b>, <b>chantez</b>. Pas de s à « chante » (1er groupe). Être : sois, soyons, soyez. Avoir : aie, ayons, ayez.</p>`},
-  {t:"Plus loin", c:"CM2", h:`<p><b>Plus-que-parfait</b> = auxiliaire à l'<b>imparfait</b> + participe passé : j'<b>avais</b> fini, il <b>était</b> parti. Il raconte une action qui s'est passée <b>avant</b> une autre action passée.</p><p><b>Conditionnel présent</b> = radical du futur + terminaisons de l'imparfait : je chanter<b>ais</b>, nous chanter<b>ions</b>. Il exprime un souhait, une politesse ou une condition (« Je <b>voudrais</b> un verre d'eau »).</p>`},
-  {t:"Expert", c:"6e", h:`<p>Avec « si » + imparfait, on met le conditionnel : « Si j'<b>avais</b> le temps, je <b>viendrais</b>. » Jamais de conditionnel juste après « si ».</p>`}],
-  retiens:"Plus-que-parfait : j'avais + participe. Conditionnel : futur + -ais. Impératif : sans sujet.",
+  {t:"Pour démarrer", c:"CM2", h:`<p>L'<b>impératif</b> donne un ordre ou un conseil, sans sujet, à 3 personnes : <b>chante</b>, <b>chantons</b>, <b>chantez</b>. Pas de s à « chante » (verbes en -er). Être : sois, soyons, soyez. Avoir : aie, ayons, ayez.</p>`},
+  {t:"Plus loin", c:"CM2", h:`<p><b>Plus-que-parfait</b> = auxiliaire à l'<b>imparfait</b> + participe passé : j'<b>avais</b> fini, il <b>était</b> parti. Il raconte une action passée <b>avant</b> une autre action passée.</p>`},
+  {t:"Expert", c:"6e", h:`<p><b>Conditionnel présent</b> = radical du futur + terminaisons de l'imparfait : je chanter<b>ais</b>, nous chanter<b>ions</b>. Souhait, politesse ou condition : « Je <b>voudrais</b> un verre d'eau. »</p><p>Avec « si » + imparfait, on met le conditionnel : « Si j'<b>avais</b> le temps, je <b>viendrais</b>. » Jamais de conditionnel juste après « si ».</p><p>En 6e on découvre aussi le <b>futur antérieur</b> (j'aurai fini) et le <b>subjonctif présent</b> des verbes fréquents (il faut que je sois, que j'aie, que je fasse).</p>`}],
+  retiens:"Impératif : sans sujet. Plus-que-parfait : j'avais + participe. Conditionnel : futur + -ais.",
   ex:[
-  [1,"Impératif de « ranger » (tu) :","range",["ranges","rangez","rangé"],"1er groupe : pas de s à l'impératif."],
+  [1,"Impératif de « ranger » (tu) :","range",["ranges","rangez","rangé"],"Verbes en -er : pas de s à l'impératif."],
   [1,"Impératif de « finir » (nous) :","finissons",["finirons","finissez","finir"],"impératif, nous : finissons."],
   [1,"Impératif de « être » (vous) :","soyez",["êtes","soyiez","soyer"],"sois, soyons, soyez."],
+  [1,"Impératif de « avoir » (tu) :","aie",["as","aies","ai"],"aie, ayons, ayez."],
+  [1,"Laquelle est à l'impératif ?","Ferme la fenêtre.",["Tu fermes la fenêtre.","Il ferma la fenêtre.","Je fermerai la fenêtre."],"Pas de sujet, un ordre : impératif."],
   [2,"J' (finir) au plus-que-parfait :","avais fini",["ai fini","aurai fini","avais finit"],"auxiliaire à l'imparfait + participe passé."],
   [2,"Ils (partir) au plus-que-parfait :","étaient partis",["avaient parti","sont partis","étaient parti"],"partir se conjugue avec être : étaient partis."],
-  [2,"Je (vouloir) au conditionnel présent :","voudrais",["voudrai","voulais","voulerais"],"radical du futur voudr- + -ais."],
-  [2,"Nous (aimer) au conditionnel présent :","aimerions",["aimerons","aimions","aimerrions"],"aimer- + -ions."],
+  [2,"Nous (manger) au plus-que-parfait :","avions mangé",["avons mangé","aurions mangé","avions manger"],"avions (imparfait) + mangé."],
+  [3,"Je (vouloir) au conditionnel présent :","voudrais",["voudrai","voulais","voulerais"],"radical du futur voudr- + -ais."],
+  [3,"Nous (aimer) au conditionnel présent :","aimerions",["aimerons","aimions","aimerrions"],"aimer- + -ions."],
   [3,"Choisis : « Si j'avais un chien, je le … tous les jours. »","promènerais",["promènerai","promenais","promènerait"],"si + imparfait → conditionnel."],
   [3,"Choisis : « Si tu … plus tôt, tu ne serais pas en retard. »","partais",["partirais","partiras","pars"],"Jamais de conditionnel après « si » : imparfait."]]},
 
