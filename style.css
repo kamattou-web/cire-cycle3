@@ -130,3 +130,31 @@ label{font-weight:600;display:block;margin:12px 0 6px}
 @media (max-width:360px){main{padding:12px}.question .gros{font-size:1.3em}.ecran{min-width:140px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{.barre,.lecture,.jouer{display:none}}
+/* matières supplémentaires */
+.m-sci{background:#E4F4EE}.m-hg{background:#FBF0DC}.m-en{background:#E6EEFB}
+.puce.p-fr{background:var(--fr-clair);color:var(--fr)}.puce.p-sci{background:#E4F4EE;color:#16805A}.puce.p-hg{background:#FBF0DC;color:#A0620B}.puce.p-en{background:#E6EEFB;color:#2457B8}.puce.p-mission{background:#F1E9FF;color:#6B3FC4}
+.mission-btn{background:linear-gradient(135deg,#FFB347,#F2763B);color:#fff;border:0}
+.explique-btn{background:#F1E9FF;color:#5A2EB0;border:0}
+/* diagnostic */
+.diag{margin-top:10px;background:#FFF6E0;border-left:4px solid var(--or);border-radius:12px;padding:12px 14px;line-height:1.45}
+.diag b{display:block;margin-bottom:4px}
+.remede-tag{margin:0 0 6px;font-weight:700;color:#A0620B}
+.carte.remede{border:2px dashed var(--or)}
+/* explique */
+.bulle-av{display:flex;gap:12px;align-items:flex-start}.av-gros{font-size:3.2rem;line-height:1}
+.bulle{background:#F1E9FF;border-radius:18px 18px 18px 4px;padding:12px 14px;margin:0;flex:1}
+textarea{width:100%;box-sizing:border-box;font:inherit;font-size:1.05rem;padding:12px;border-radius:14px;border:2px solid #E2E2EA;resize:vertical}
+ul.check{list-style:none;padding:0}ul.check li{padding:8px 10px;border-radius:12px;margin:4px 0;background:#F7F7FA}ul.check li.trouve{background:var(--ok-clair)}
+ul.check label{display:flex;gap:10px;align-items:flex-start;margin:0;font-weight:500}ul.check input{width:22px;height:22px;flex:none;margin-top:2px}
+.rec{background:var(--ko)!important;color:#fff!important;animation:pulse 1.2s infinite}@keyframes pulse{50%{opacity:.75}}
+audio{width:100%;margin-top:6px}
+/* oral anglais */
+.ligne-oral{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.06);margin:6px 0}
+.ligne-oral span{flex:1;display:flex;flex-direction:column}.ligne-oral small{color:#6B6B7B}
+.mini{min-width:48px;min-height:48px;border-radius:12px;border:0;background:#E6EEFB;font-size:1.3rem}
+/* missions */
+.histoire{background:#FFF4E8;border-radius:var(--r);padding:14px;line-height:1.55}
+.rappel{font-size:.85rem;background:#FFF4E8;border-radius:10px;padding:6px 10px;margin-bottom:10px;color:#7A4A12}
+/* sync */
+.qr-zone svg{width:100%;max-width:340px;display:block;margin:8px auto;background:#fff}
+.cam-zone video{width:100%;border-radius:14px;background:#000}
