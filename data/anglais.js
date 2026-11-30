@@ -4,15 +4,21 @@
 window.CIRE=window.CIRE||{};
 (function(){
 const L=(et,q,rep,f,expl,en)=>[et,q,rep,f,expl,en?{en}:undefined];
+/* Mise en page aérée : une ligne par expression, l'anglais en grand, le français dessous.
+   ["anglais","français"] = une ligne ; {s:"…"} = un petit titre ; {n:"…"} = une remarque à part. */
+const ech=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const V=(...items)=>{let h="",ouvert=false;const ferme=()=>{if(ouvert){h+="</div>";ouvert=false;}};
+ items.forEach(x=>{if(Array.isArray(x)){if(!ouvert){h+='<div class="voc">';ouvert=true;}h+=`<div class="vl"><b lang="en">${ech(x[0])}</b><span class="vf">${x[1]}</span></div>`;}
+  else if(x.s){ferme();h+=`<p class="vs">${x.s}</p>`;}else if(x.n){ferme();h+=`<p class="note">${x.n}</p>`;}});ferme();return h;};
 CIRE.anglais=[
 {id:"e-saluer",dom:"Communiquer",icone:"👋",titre:"Saluer et se présenter",
  cles:["hello","hi","goodbye","my name is","what's your name","how are you","I'm fine","how old are you","I am","nice to meet you","anglais","se présenter"],
  accroche:"<b lang=\"en\">Hello! My name is Sam.</b> Avec trois phrases, tu peux déjà te présenter à quelqu'un du monde entier.",
  etages:[
- {t:"Pour démarrer",c:"CM1",h:`<p><b lang="en">Hello! / Hi!</b> = Bonjour, salut. <b lang="en">Goodbye! / Bye!</b> = Au revoir.</p><p><b lang="en">What's your name?</b> – <b lang="en">My name is…</b> / <b lang="en">I'm…</b></p><p><b lang="en">How are you?</b> – <b lang="en">I'm fine, thank you.</b></p>`},
- {t:"Plus loin",c:"CM2",h:`<p><b lang="en">How old are you?</b> – <b lang="en">I'm ten.</b> (en anglais, on « est » 10 ans).</p><p><b lang="en">Where do you live?</b> – <b lang="en">I live in France.</b></p>`},
- {t:"Expert",c:"6e",h:`<p><b lang="en">Nice to meet you!</b> = Enchanté(e). <b lang="en">Good morning / Good afternoon / Good evening</b> selon le moment. Pour présenter quelqu'un : <b lang="en">This is my friend Tom.</b></p>`}],
- retiens:"Hello! My name is… I'm ten. I live in France. Goodbye!",
+ {t:"Pour démarrer",c:"CM1",h:V(["Hello! / Hi!","Bonjour ! / Salut !"],["Goodbye! / Bye!","Au revoir !"],["What's your name?","Comment t'appelles-tu ?"],["My name is… / I'm…","Je m'appelle… / Je suis…"],["How are you?","Comment vas-tu ?"],["I'm fine, thank you.","Je vais bien, merci."])},
+ {t:"Plus loin",c:"CM2",h:V(["How old are you?","Quel âge as-tu ?"],["I'm ten.","J'ai dix ans."],{n:"En anglais, on « est » 10 ans : <span lang=\"en\">I <b>am</b> ten</span>."},["Where do you live?","Où habites-tu ?"],["I live in France.","J'habite en France."])},
+ {t:"Expert",c:"6e",h:V(["Nice to meet you!","Enchanté(e) !"],{s:"Selon le moment de la journée"},["Good morning","Bonjour (le matin)"],["Good afternoon","Bonjour (l'après-midi)"],["Good evening","Bonsoir"],{s:"Présenter quelqu'un"},["This is my friend Tom.","Voici mon ami Tom."])}],
+ retiens:"<span lang=\"en\">Hello! My name is… I'm ten. I live in France. Goodbye!</span>",
  oral:[["Hello! My name is Lily.","Bonjour ! Je m'appelle Lily."],["How are you? I'm fine, thank you.","Comment vas-tu ? Je vais bien, merci."],["How old are you? I'm ten.","Quel âge as-tu ? J'ai dix ans."],["Nice to meet you!","Enchanté !"]],
  ex:[
  L(1,"🎧 Écoute. Que veut dire cette phrase ?","Comment t'appelles-tu ?",["Quel âge as-tu ?","Où habites-tu ?"],"What's your name? = Comment t'appelles-tu ?","What's your name?"),
@@ -28,12 +34,12 @@ CIRE.anglais=[
  L(3,"Pour présenter ton ami Tom, tu dis…","This is my friend Tom.",["He is name Tom.","My friend is call Tom."],"This is… = voici…")]},
 {id:"e-nombres",dom:"Vocabulaire",icone:"🔢",titre:"Les nombres, l'heure et la date",
  cles:["one","two","three","ten","twenty","hundred","numbers","what time is it","o'clock","half past","Monday","January","birthday","date","days of the week","months"],
- accroche:"One, two, three… Compter en anglais, c'est utile pour un score, un prix, ou ton anniversaire.",
+ accroche:"<b lang=\"en\">One, two, three…</b> Compter en anglais, c'est utile pour un score, un prix, ou ton anniversaire.",
  etages:[
- {t:"Pour démarrer",c:"CM1",h:`<p><span lang="en">one, two, three, four, five, six, seven, eight, nine, ten</span>, puis <span lang="en">eleven, twelve, thirteen… twenty</span>.</p><p>Les jours : <span lang="en">Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday</span> (toujours avec une majuscule).</p>`},
- {t:"Plus loin",c:"CM2",h:`<p>Les dizaines : <span lang="en">thirty, forty, fifty… a hundred</span>. Les mois : <span lang="en">January, February, March…</span></p><p><span lang="en"><b>When is your birthday?</b> – <b>It's in May.</b></span></p>`},
- {t:"Expert",c:"6e",h:`<p>L'heure : <span lang="en"><b>What time is it?</b> – <b>It's three o'clock</b></span> (3 h), <b lang="en">half past three</b> (3 h 30), <b lang="en">quarter past three</b> (3 h 15).</p><p>La date : <span lang="en">It's the first (1st), second (2nd), third (3rd)… of June.</span></p>`}],
- retiens:"one to ten, Monday to Sunday, January to December. It's three o'clock.",
+ {t:"Pour démarrer",c:"CM1",h:V({s:"Les nombres"},["one, two, three, four, five","un, deux, trois, quatre, cinq"],["six, seven, eight, nine, ten","six, sept, huit, neuf, dix"],["eleven, twelve, thirteen… twenty","onze, douze, treize… vingt"],{s:"Les jours"},["Monday, Tuesday, Wednesday","lundi, mardi, mercredi"],["Thursday, Friday","jeudi, vendredi"],["Saturday, Sunday","samedi, dimanche"],{n:"Les jours prennent toujours une majuscule en anglais."})},
+ {t:"Plus loin",c:"CM2",h:V({s:"Les dizaines"},["thirty, forty, fifty… a hundred","trente, quarante, cinquante… cent"],{s:"Les mois"},["January, February, March…","janvier, février, mars…"],{s:"L'anniversaire"},["When is your birthday?","Quand est ton anniversaire ?"],["It's in May.","C'est en mai."])},
+ {t:"Expert",c:"6e",h:V({s:"L'heure"},["What time is it?","Quelle heure est-il ?"],["It's three o'clock.","Il est 3 h."],["half past three","3 h 30"],["quarter past three","3 h 15"],{s:"La date"},["It's the first (1st) of June.","C'est le 1er juin."],["the second (2nd), the third (3rd)…","le 2, le 3…"])}],
+ retiens:"<span lang=\"en\">one to ten, Monday to Sunday, January to December. It's three o'clock.</span>",
  oral:[["One, two, three, four, five.","Un, deux, trois, quatre, cinq."],["Monday, Tuesday, Wednesday.","Lundi, mardi, mercredi."],["My birthday is in May.","Mon anniversaire est en mai."],["It's half past three.","Il est trois heures et demie."]],
  ex:[
  L(1,"🎧 Écoute. Quel nombre entends-tu ?","7",["6","11"],"Seven = 7.","seven"),
@@ -49,12 +55,12 @@ CIRE.anglais=[
  L(3,"« the first of June », c'est…","le 1er juin",["le 3 juin","juin 2001"],"First = premier.")]},
 {id:"e-vocab",dom:"Vocabulaire",icone:"🎨",titre:"Couleurs, animaux, école",
  cles:["red","blue","green","yellow","colour","color","cat","dog","bird","animal","pencil","rubber","school bag","ruler","book","classroom","vocabulary"],
- accroche:"Red, blue, green : les couleurs, les animaux et les objets de l'école sont les premiers mots qu'on apprend.",
+ accroche:"<b lang=\"en\">Red, blue, green</b> : les couleurs, les animaux et les objets de l'école sont les premiers mots qu'on apprend.",
  etages:[
- {t:"Pour démarrer",c:"CM1",h:`<p>Couleurs : <span lang="en">red</span> (rouge), <span lang="en">blue</span> (bleu), <span lang="en">green</span> (vert), <span lang="en">yellow</span> (jaune), <span lang="en">black</span>, <span lang="en">white</span>, <span lang="en">pink</span>, <span lang="en">orange</span>.</p><p>Animaux : <span lang="en">cat, dog, bird, fish, horse, rabbit</span>.</p>`},
- {t:"Plus loin",c:"CM2",h:`<p>À l'école : <span lang="en">pencil</span> (crayon), <span lang="en">pen</span> (stylo), <span lang="en">rubber</span> (gomme), <span lang="en">ruler</span> (règle), <span lang="en">school bag</span> (cartable), <span lang="en">book</span> (livre).</p><p>En anglais, l'adjectif se place <b>avant</b> le nom : <span lang="en">a <b>red</b> pen</span> = un stylo rouge.</p>`},
- {t:"Expert",c:"6e",h:`<p>Pluriel : on ajoute souvent un <b>s</b> (<span lang="en">cats</span>), mais l'adjectif ne change jamais : <span lang="en">two red pens</span>. Pluriels irréguliers : <span lang="en">mouse → mice, child → children, fish → fish</span>.</p>`}],
- retiens:"red, blue, green… L'adjectif se place avant le nom et ne prend jamais de s.",
+ {t:"Pour démarrer",c:"CM1",h:V({s:"Les couleurs"},["red","rouge"],["blue","bleu"],["green","vert"],["yellow","jaune"],["black","noir"],["white","blanc"],["pink","rose"],["orange","orange"],{s:"Les animaux"},["cat","chat"],["dog","chien"],["bird","oiseau"],["fish","poisson"],["horse","cheval"],["rabbit","lapin"])},
+ {t:"Plus loin",c:"CM2",h:V({s:"À l'école"},["pencil","crayon"],["pen","stylo"],["rubber","gomme"],["ruler","règle"],["school bag","cartable"],["book","livre"],{n:"En anglais, l'adjectif se place <b>avant</b> le nom."},["a red pen","un stylo rouge"])},
+ {t:"Expert",c:"6e",h:V({n:"Pluriel : on ajoute souvent un <b>s</b>, mais l'adjectif ne change jamais."},["cats","des chats"],["two red pens","deux stylos rouges"],{s:"Pluriels irréguliers"},["mouse → mice","souris"],["child → children","enfant"],["fish → fish","poisson (ne change pas)"])}],
+ retiens:"<span lang=\"en\">red, blue, green…</span> L'adjectif se place avant le nom et ne prend jamais de s.",
  oral:[["a red pen and a blue pencil","un stylo rouge et un crayon bleu"],["I have got a black cat.","J'ai un chat noir."],["Open your book, please.","Ouvre ton livre, s'il te plaît."]],
  ex:[
  L(1,"🎧 Écoute. Quelle couleur entends-tu ?","vert",["bleu","jaune"],"Green = vert.","green"),
@@ -70,12 +76,12 @@ CIRE.anglais=[
  L(3,"Le pluriel de « mouse » est…","mice",["mouses","mousen"],"Mouse → mice.")]},
 {id:"e-famille",dom:"Communiquer",icone:"👨‍👩‍👧",titre:"La famille et se décrire",
  cles:["family","mother","father","sister","brother","grandmother","have got","has got","he is","she is","tall","short","hair","eyes","describe"],
- accroche:"<b lang=\"en\">I have got a brother. He is tall.</b> Avec have got et be, tu peux décrire toute ta famille.",
+ accroche:"<b lang=\"en\">I have got a brother. He is tall.</b> Avec <span lang=\"en\">have got</span> et <span lang=\"en\">be</span>, tu peux décrire toute ta famille.",
  etages:[
- {t:"Pour démarrer",c:"CM1",h:`<p><span lang="en">mother / mum</span> (mère), <span lang="en">father / dad</span> (père), <span lang="en">sister</span>, <span lang="en">brother</span>, <span lang="en">grandmother / grandma</span>, <span lang="en">grandfather / grandpa</span>.</p><p><b lang="en">I have got a sister.</b> = J'ai une sœur.</p>`},
- {t:"Plus loin",c:"CM2",h:`<p>Décrire : <b lang="en">He is tall.</b> (il est grand) <b lang="en">She is short.</b> <b lang="en">She has got long hair and brown eyes.</b></p><p>Attention : <span lang="en">I have got</span>, mais <span lang="en">he / she <b>has</b> got</span>.</p>`},
- {t:"Expert",c:"6e",h:`<p>La possession avec <b>'s</b> : <span lang="en">Tom's dog</span> = le chien de Tom. <span lang="en">his</span> (à lui) / <span lang="en">her</span> (à elle) : <span lang="en">his bike, her bike</span>.</p>`}],
- retiens:"I have got / he has got. He is tall, she is short. Tom's dog = le chien de Tom.",
+ {t:"Pour démarrer",c:"CM1",h:V(["mother / mum","mère / maman"],["father / dad","père / papa"],["sister","sœur"],["brother","frère"],["grandmother / grandma","grand-mère / mamie"],["grandfather / grandpa","grand-père / papi"],["I have got a sister.","J'ai une sœur."])},
+ {t:"Plus loin",c:"CM2",h:V({s:"Décrire"},["He is tall.","Il est grand."],["She is short.","Elle est petite."],["She has got long hair and brown eyes.","Elle a les cheveux longs et les yeux marron."],{n:"Attention : <span lang=\"en\">I <b>have</b> got</span>, mais <span lang=\"en\">he / she <b>has</b> got</span>."})},
+ {t:"Expert",c:"6e",h:V({n:"La possession avec <b>'s</b>"},["Tom's dog","le chien de Tom"],{s:"À lui, à elle"},["his bike","son vélo (à lui)"],["her bike","son vélo (à elle)"])}],
+ retiens:"<span lang=\"en\">I have got / he has got. He is tall, she is short. Tom's dog</span> = le chien de Tom.",
  oral:[["I have got one brother and one sister.","J'ai un frère et une sœur."],["She has got long hair.","Elle a les cheveux longs."],["This is my grandma.","Voici ma grand-mère."]],
  ex:[
  L(1,"« Brother » veut dire…","frère",["sœur","père"],"Sister = sœur."),
@@ -92,10 +98,10 @@ CIRE.anglais=[
  cles:["I like","I don't like","do you like","favourite","I can","I can't","can you","swim","dance","food","apple","pizza","chips","juice","hungry"],
  accroche:"<b lang=\"en\">I like pizza, but I don't like broccoli.</b> Dire ce que l'on aime et ce que l'on sait faire.",
  etages:[
- {t:"Pour démarrer",c:"CM1",h:`<p><span lang="en"><b>I like</b> apples.</span> = J'aime les pommes. <span lang="en"><b>I don't like</b> carrots.</span> = Je n'aime pas les carottes.</p><p>Nourriture : <span lang="en">apple, banana, bread, cheese, chips (frites), pizza, milk, orange juice</span>.</p>`},
- {t:"Plus loin",c:"CM2",h:`<p><span lang="en"><b>Do you like</b> chocolate?</span> – <span lang="en"><b>Yes, I do.</b> / <b>No, I don't.</b></span></p><p><span lang="en"><b>I can</b> swim.</span> = Je sais nager. <span lang="en"><b>I can't</b> dance.</span> = Je ne sais pas danser.</p>`},
- {t:"Expert",c:"6e",h:`<p><span lang="en"><b>My favourite</b> sport is football.</span> À la 3e personne : <span lang="en">She <b>likes</b> music</span> (avec un <b>s</b>), <span lang="en">he <b>doesn't</b> like</span>.</p>`}],
- retiens:"I like / I don't like. Do you like…? Yes, I do. I can / I can't. She likes (avec un s).",
+ {t:"Pour démarrer",c:"CM1",h:V(["I like apples.","J'aime les pommes."],["I don't like carrots.","Je n'aime pas les carottes."],{s:"La nourriture"},["apple","pomme"],["banana","banane"],["bread","pain"],["cheese","fromage"],["chips","frites"],["pizza","pizza"],["milk","lait"],["orange juice","jus d'orange"])},
+ {t:"Plus loin",c:"CM2",h:V(["Do you like chocolate?","Aimes-tu le chocolat ?"],["Yes, I do. / No, I don't.","Oui. / Non."],["I can swim.","Je sais nager."],["I can't dance.","Je ne sais pas danser."])},
+ {t:"Expert",c:"6e",h:V(["My favourite sport is football.","Mon sport préféré est le football."],{n:"À la 3e personne, on ajoute un <b>s</b> au verbe."},["She likes music.","Elle aime la musique."],["He doesn't like…","Il n'aime pas…"])}],
+ retiens:"<span lang=\"en\">I like / I don't like. Do you like…? Yes, I do. I can / I can't. She likes</span> (avec un s).",
  oral:[["I like pizza but I don't like carrots.","J'aime la pizza mais pas les carottes."],["Can you swim? Yes, I can.","Sais-tu nager ? Oui."],["My favourite colour is blue.","Ma couleur préférée est le bleu."]],
  ex:[
  L(1,"« I like apples » veut dire…","J'aime les pommes",["Je veux des pommes","Je n'aime pas les pommes"],"Like = aimer."),
@@ -112,10 +118,10 @@ CIRE.anglais=[
  cles:["get up","go to school","have breakfast","every day","weather","sunny","rainy","cloudy","windy","cold","hot","What's the weather like","routine","in the morning"],
  accroche:"<b lang=\"en\">It's sunny today!</b> Raconter sa journée et parler de la météo, c'est la base d'une conversation.",
  etages:[
- {t:"Pour démarrer",c:"CM1",h:`<p>Le temps : <b lang="en">What's the weather like?</b> – <span lang="en">It's <b>sunny</b></span> (ensoleillé), <b lang="en">rainy</b> (pluvieux), <b lang="en">cloudy</b> (nuageux), <b lang="en">windy</b> (venteux), <b lang="en">cold</b> (froid), <b lang="en">hot</b> (chaud).</p>`},
- {t:"Plus loin",c:"CM2",h:`<p>Ma journée : <span lang="en">I <b>get up</b> at seven. I <b>have breakfast</b>. I <b>go to school</b>. I <b>go to bed</b> at nine.</span></p>`},
- {t:"Expert",c:"6e",h:`<p>Le présent simple dit une habitude : <span lang="en">I play football <b>every</b> Wednesday.</span> À la 3e personne : <span lang="en">she <b>gets</b> up, he <b>goes</b> to school</span>.</p>`}],
- retiens:"It's sunny, rainy, cloudy. I get up, I go to school. She gets up (avec un s).",
+ {t:"Pour démarrer",c:"CM1",h:V(["What's the weather like?","Quel temps fait-il ?"],["It's sunny.","Il fait beau (ensoleillé)."],["rainy","pluvieux"],["cloudy","nuageux"],["windy","venteux"],["cold","froid"],["hot","chaud"])},
+ {t:"Plus loin",c:"CM2",h:V({s:"Ma journée"},["I get up at seven.","Je me lève à 7 h."],["I have breakfast.","Je prends le petit déjeuner."],["I go to school.","Je vais à l'école."],["I go to bed at nine.","Je me couche à 21 h."])},
+ {t:"Expert",c:"6e",h:V({n:"Le présent simple dit une habitude."},["I play football every Wednesday.","Je joue au football tous les mercredis."],{n:"À la 3e personne, le verbe prend un <b>s</b> (ou <b>es</b>)."},["she gets up","elle se lève"],["he goes to school","il va à l'école"])}],
+ retiens:"<span lang=\"en\">It's sunny, rainy, cloudy. I get up, I go to school. She gets up</span> (avec un s).",
  oral:[["What's the weather like? It's sunny.","Quel temps fait-il ? Il fait beau."],["I get up at seven o'clock.","Je me lève à sept heures."],["I go to school every day.","Je vais à l'école tous les jours."]],
  ex:[
  L(1,"🎧 Écoute. Quel temps fait-il ?","il pleut",["il fait beau","il y a du vent"],"It's rainy = il pleut.","It's rainy."),
@@ -132,10 +138,10 @@ CIRE.anglais=[
  cles:["United Kingdom","England","Scotland","Wales","London","United States","Halloween","Christmas","Thanksgiving","Big Ben","flag","English-speaking countries","Australia","Canada"],
  accroche:"L'anglais se parle au Royaume-Uni, aux États-Unis, au Canada, en Australie, en Inde, en Afrique du Sud… et sert à communiquer partout.",
  etages:[
- {t:"Pour démarrer",c:"CM1",h:`<p>Le <b>Royaume-Uni</b> (<span lang="en">the United Kingdom</span>) réunit l'Angleterre, l'Écosse, le pays de Galles et l'Irlande du Nord. Sa capitale est <b>Londres</b> (<span lang="en">London</span>), avec Big Ben et la Tamise.</p>`},
- {t:"Plus loin",c:"CM2",h:`<p>Fêtes : <b lang="en">Halloween</b> (31 octobre, « Trick or treat! »), <b lang="en">Christmas</b> (Noël), <b lang="en">Thanksgiving</b> aux États-Unis (en novembre).</p><p>Aux États-Unis, la capitale est Washington ; la plus grande ville est New York.</p>`},
- {t:"Expert",c:"6e",h:`<p>L'anglais est langue officielle dans de nombreux pays : Canada (avec le français), Australie, Irlande, Inde, Nigeria, Afrique du Sud… Certains mots changent : <span lang="en">a lift</span> (UK) = <span lang="en">an elevator</span> (US) = un ascenseur.</p>`}],
- retiens:"Royaume-Uni : capitale Londres. États-Unis : capitale Washington. Halloween, Christmas, Thanksgiving.",
+ {t:"Pour démarrer",c:"CM1",h:V({n:"Le <b>Royaume-Uni</b> réunit l'Angleterre, l'Écosse, le pays de Galles et l'Irlande du Nord. Sa capitale est <b>Londres</b>, avec Big Ben et la Tamise."},["the United Kingdom","le Royaume-Uni"],["London","Londres"])},
+ {t:"Plus loin",c:"CM2",h:V({s:"Les fêtes"},["Halloween","le 31 octobre : « Trick or treat! »"],["Christmas","Noël"],["Thanksgiving","fête de novembre aux États-Unis"],{n:"Aux États-Unis, la capitale est Washington ; la plus grande ville est New York."})},
+ {t:"Expert",c:"6e",h:V({n:"L'anglais est langue officielle dans de nombreux pays : Canada (avec le français), Australie, Irlande, Inde, Nigeria, Afrique du Sud… Certains mots changent d'un pays à l'autre."},["a lift (UK)","un ascenseur"],["an elevator (US)","un ascenseur"])}],
+ retiens:"Royaume-Uni : capitale Londres. États-Unis : capitale Washington. <span lang=\"en\">Halloween, Christmas, Thanksgiving</span>.",
  oral:[["Trick or treat!","Des bonbons ou un sort !"],["Merry Christmas!","Joyeux Noël !"],["London is the capital of the United Kingdom.","Londres est la capitale du Royaume-Uni."]],
  ex:[
  L(1,"La capitale du Royaume-Uni est…","Londres",["Dublin","New York"],"London."),
