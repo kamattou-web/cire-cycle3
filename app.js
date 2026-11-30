@@ -41,9 +41,36 @@ let voixFr=[];
 function chargerVoix(){if(!TTS)return;const pref=["Amélie","Audrey","Marie","Aurélie","Thomas","Google français"];voixFr=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));voixFr.sort((a,b)=>{const s=v=>{const i=pref.findIndex(p=>v.name.includes(p));return (i<0?50:i)-(/premium|enhanced|améliorée|natural/i.test(v.name)?20:0)-(/fr-FR/i.test(v.lang)?5:0);};return s(a)-s(b);});}
 if(TTS){chargerVoix();speechSynthesis.onvoiceschanged=chargerVoix;}
 const texteBrut=h=>{const d=document.createElement("div");d.innerHTML=h;d.querySelectorAll(".frac").forEach(f=>{const i=f.querySelectorAll("i");f.textContent=` ${i[0].textContent} sur ${i[1].textContent} `;});d.querySelectorAll("svg").forEach(s=>s.remove());return d.textContent.replace(/\u202F/g," ").replace(/×/g," fois ").replace(/÷/g," divisé par ").replace(/ − /g," moins ").replace(/…/g," ... ").replace(/\s+/g," ").trim();};
-function parler(txt,fin){if(!TTS){toast("La lecture à voix haute n'est pas disponible sur cet appareil.");return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang="fr-FR";u.rate=.95;const v=voixFr.find(v=>v.name===S.reglages.voix)||voixFr[0];if(v)u.voice=v;if(fin)u.onend=fin;speechSynthesis.speak(u);}
-function lireBlocs(blocs,depart){if(!TTS){parler("");return;}let i=depart||0;const suiv=()=>{document.querySelectorAll(".lu").forEach(e=>e.classList.remove("lu"));if(i>=blocs.length)return;const b=blocs[i++];b.classList.add("lu");b.scrollIntoView({block:"center",behavior:"smooth"});parler(texteBrut(b.innerHTML),suiv);};suiv();}
-const stopLecture=()=>{if(TTS)speechSynthesis.cancel();document.querySelectorAll(".lu").forEach(e=>e.classList.remove("lu"));};
+/* ───────── lecture à voix haute : un seul lecteur, toujours arrêtable ─────────
+   Chaque lecture reçoit un numéro ; Stop change le numéro, si bien qu'aucune suite
+   (paragraphe suivant, page suivante) ne repart après un arrêt, même sur Safari
+   qui déclenche « end » quand on annule. Une barre ⏸ / ⏹ reste visible tant que ça parle. */
+const LECT={id:0,pause:false};
+function voixPour(lang){if(lang==="en"){if(!voixEn){const l=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));voixEn=l.find(v=>/en-GB/i.test(v.lang)&&/enhanced|premium/i.test(v.name))||l.find(v=>/en-GB/i.test(v.lang))||l[0]||null;}return voixEn;}return voixFr.find(v=>v.name===S.reglages.voix)||voixFr[0];}
+function barreLecture(on){let b=document.getElementById("lecteur");if(!b){b=document.createElement("div");b.id="lecteur";b.setAttribute("role","group");b.setAttribute("aria-label","Lecture à voix haute");b.innerHTML='<span aria-hidden="true">🔊</span><button id="lpause" aria-label="Pause">⏸ Pause</button><button id="lstop" aria-label="Arrêter la lecture">⏹ Stop</button>';document.body.appendChild(b);
+  b.querySelector("#lstop").onclick=()=>stopLecture();
+  b.querySelector("#lpause").onclick=()=>{if(!TTS)return;if(LECT.pause){LECT.pause=false;speechSynthesis.resume();}else{LECT.pause=true;speechSynthesis.pause();}majBarre();};}
+  b.classList.toggle("on",!!on);if(!on)LECT.pause=false;majBarre();}
+function majBarre(){const p=document.getElementById("lpause");if(p){p.textContent=LECT.pause?"▶ Reprendre":"⏸ Pause";p.setAttribute("aria-label",LECT.pause?"Reprendre":"Pause");}}
+/* file : [[texte,lang],…] lus à la suite ; fin() seulement si personne n'a arrêté */
+function direFile(file,fin,id){if(!TTS)return;if(id===undefined){speechSynthesis.cancel();id=++LECT.id;LECT.pause=false;}
+  file=file.filter(x=>x&&x[0]&&String(x[0]).trim());let k=0;barreLecture(true);
+  const suite=()=>{if(id!==LECT.id)return;if(k>=file.length){if(fin)fin();else if(id===LECT.id)barreLecture(false);return;}
+    const [t,lang]=file[k++];const u=new SpeechSynthesisUtterance(t);u.lang=lang==="en"?"en-GB":"fr-FR";u.rate=lang==="en"?.85:.95;const v=voixPour(lang);if(v)u.voice=v;
+    u.onend=suite;u.onerror=e=>{if(e&&(e.error==="interrupted"||e.error==="canceled"))return;suite();};speechSynthesis.speak(u);};
+  suite();return id;}
+function parler(txt,fin){if(!TTS){toast("La lecture à voix haute n'est pas disponible sur cet appareil.");return;}return direFile([[txt,"fr"]],fin);}
+/* découpe un bloc en morceaux français / anglais pour que chaque langue ait sa voix */
+function morceaux(el){const out=[];const pousse=(t,l)=>{t=texteBrut(t).replace(/ \/ /g,", ");if(!t)return;const d=out[out.length-1];if(d&&d[1]===l)d[0]+=" "+t;else out.push([t,l]);};
+  const marche=n=>{if(n.nodeType===3){pousse(n.textContent.replace(/[<>&]/g,""),"fr");return;}if(n.nodeType!==1)return;if(n.matches("button,.mini,svg"))return;
+    if(n.getAttribute("lang")==="en"){pousse(n.innerHTML.replace(/→|\//g,", "),"en");return;}n.childNodes.forEach(marche);};
+  marche(el);return out;}
+function lireBlocs(blocs,depart){if(!TTS){parler("");return;}blocs=blocs.filter(Boolean);let i=depart||0;speechSynthesis.cancel();const id=++LECT.id;LECT.pause=false;
+  const suiv=()=>{if(id!==LECT.id)return;document.querySelectorAll(".lu").forEach(e=>e.classList.remove("lu"));if(i>=blocs.length){barreLecture(false);return;}
+    const b=blocs[i++];b.classList.add("lu");b.scrollIntoView({block:"center",behavior:"smooth"});direFile(morceaux(b),suiv,id);};
+  suiv();}
+function stopLecture(){LECT.id++;LECT.pause=false;if(TTS)speechSynthesis.cancel();document.querySelectorAll(".lu").forEach(e=>e.classList.remove("lu"));barreLecture(false);}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stopLecture();});
 
 /* ───────── utilitaires ───────── */
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("vu");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("vu"),2600);}
@@ -118,9 +145,9 @@ ${c.oral&&c.oral.length?`<h3>🎤 Je répète</h3><p class="petit">J'écoute, je
 <p style="margin-top:16px"><button class="gros-btn secondaire" data-go="#/explique/${c.id}">🗣️ Explique à ton compagnon</button></p></div>`);
   if(c.oral)main.querySelectorAll("[data-en]").forEach(b=>b.onclick=e=>{e.stopPropagation();parlerEn(c.oral[+b.dataset.en][0]);});
   if(c.oral)main.querySelectorAll("[data-rec]").forEach(b=>b.onclick=e=>{e.stopPropagation();repeter(c.oral[+b.dataset.rec][0],b);});
-  const blocs=()=>{const l=[main.querySelector(".accroche")];main.querySelectorAll("details[open] .contenu").forEach(d=>d.querySelectorAll(":scope > p, :scope > ul > li, :scope > ol > li, :scope > .ex").forEach(x=>l.push(x)));l.push(main.querySelector(".retiens"));return l;};
+  const blocs=()=>{const l=[main.querySelector(".accroche")];main.querySelectorAll("details[open] .contenu").forEach(d=>d.querySelectorAll(":scope > p, :scope > ul > li, :scope > ol > li, :scope > .ex, :scope > .voc > .vl").forEach(x=>l.push(x)));l.push(main.querySelector(".retiens"));return l;};
   $("#lire").onclick=()=>lireBlocs(blocs(),0);$("#stop").onclick=stopLecture;
-  main.onclick=(e=>{const b=e.target.closest(".contenu p,.contenu li,.contenu .ex,.accroche,.retiens");if(!b||e.target.closest("summary"))return;const l=blocs();const i=l.indexOf(b);if(i>=0)lireBlocs(l,i);});}
+  main.onclick=(e=>{const b=e.target.closest(".contenu p,.contenu li,.contenu .ex,.contenu .vl,.accroche,.retiens");if(!b||e.target.closest("summary"))return;const l=blocs();const i=l.indexOf(b);if(i>=0)lireBlocs(l,i);});}
 
 /* ───────── fabrication des questions ───────── */
 function questionsPour(c,n,nb){const out=[];
@@ -147,7 +174,7 @@ ${q.type==="choix"?`<div class="choix" id="ch">${q.choix.map(x=>(/^[A-Za-z0-9'�
 `<div class="saisie"><div class="ecran vide" id="ecran" aria-live="polite"></div>${q.unite?`<span class="unite">${esc(q.unite)}</span>`:""}</div>
 <div class="clavier" id="kb">${["7","8","9","4","5","6","1","2","3"].map(k=>`<button data-k="${k}">${k}</button>`).join("")}<button data-k="${q.clavier==="dec"?",":"⌫"}" aria-label="${q.clavier==="dec"?"virgule":"effacer"}">${q.clavier==="dec"?",":"⌫"}</button><button data-k="0">0</button><button data-k="ok" class="ok" aria-label="Valider">✓</button>${q.clavier==="dec"?`<button data-k="⌫" aria-label="effacer" style="grid-column:span 3">⌫ Effacer</button>`:""}</div>`}
 <div id="fb"></div></div>`;
-    $("#ecoute").onclick=()=>{if(q.en)parlerEn(q.en);else parler(texteBrut($("#qq").innerHTML)+(q.type==="choix"?". Réponses : "+q.choix.join(", "):""));};
+    $("#ecoute").onclick=()=>{if(q.en)parlerEn(q.en);else direFile(morceaux($("#qq")).concat(q.type==="choix"?[["Réponses : "+q.choix.map(texteBrut).join(", "),"fr"]]:[]));};
     if(q.en)setTimeout(()=>parlerEn(q.en),350);
     const repondre=v=>{const ok=norm(v)===norm(q.rep);if(ok){bons++;combo++;maxCombo=Math.max(maxCombo,combo);son("bon");}else{combo=0;son("ko");}
       res.push({comp:q.comp,et:q.et,ok});
@@ -249,8 +276,7 @@ const libErreur=k=>{const [id,cle]=k.split("|");const c=parId(id);return (c?c.ti
 
 /* ───────── anglais : voix anglaise ───────── */
 let voixEn=null;
-function parlerEn(txt){if(!TTS)return toast("La lecture à voix haute n'est pas disponible sur cet appareil.");speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang="en-GB";u.rate=.85;
-  if(!voixEn){const l=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));voixEn=l.find(v=>/en-GB/i.test(v.lang)&&/enhanced|premium/i.test(v.name))||l.find(v=>/en-GB/i.test(v.lang))||l[0]||null;}if(voixEn)u.voice=voixEn;speechSynthesis.speak(u);}
+function parlerEn(txt){if(!TTS)return toast("La lecture à voix haute n'est pas disponible sur cet appareil.");return direFile([[txt,"en"]]);}
 
 /* ───────── micro : enregistrement local + reconnaissance seulement si elle reste sur l'appareil ───────── */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -410,7 +436,7 @@ ${carteDe(c.id)?`<p><button class="gros-btn secondaire" data-go="#/carte/${c.id}
   $("#fpdf").onclick=e=>produire(e.currentTarget,[fichesTrio(c)],"pdf");
   $("#fdoc").onclick=e=>produire(e.currentTarget,[fichesTrio(c)],"docx");
   $("#fimp").onclick=()=>window.print();
-  $("#flire").onclick=()=>{const l=F.aLire(c,f,M);let i=0;const suite=()=>{if(i<l.length)parler(l[i++],suite);};suite();};
+  $("#flire").onclick=()=>direFile(F.aLire(c,f,M).map(t=>[t,"fr"]));
   F.preparerPDF().catch(()=>{});}
 function fichesMat(m){const M=matDe(m),doms=[...new Set(M.L().map(c=>c.dom))],L=M.L().slice().sort((x,y)=>doms.indexOf(x.dom)-doms.indexOf(y.dom)).map(c=>Object.assign({m:M.k},c)).filter(c=>ficheDe(c.id));cadre("Fiches · "+M.nom,true);let dom="",h="";
   for(const c of L){if(c.dom!==dom){dom=c.dom;h+=`<div class="dom">${typo(dom)}</div>`;}h+=`<button class="ligne-comp" data-go="#/fiche/${c.id}"><span class="emo" aria-hidden="true">${c.icone}</span><span class="txt"><b>${typo(c.titre)}</b><small>Fiche de révision</small></span><span class="fl" aria-hidden="true">›</span></button>`;}
@@ -924,7 +950,7 @@ ${ec.i<n-1?`<p style="text-align:center"><button class="lien-btn" id="rendre">${
     const aller2=k=>{garder();compter();ec.i=k;sauver();aff();scrollTo(0,0);};
     if($("#ch"))$("#ch").onclick=e=>{const b=e.target.closest("button");if(!b)return;ec.rep[ec.i]=b.dataset.v;[...$("#ch").children].forEach(y=>{y.classList.toggle("choisi",y===b);y.setAttribute("aria-pressed",y===b);});sauver();majNav();};
     if($("#sx")){$("#sx").oninput=()=>{ec.rep[ec.i]=$("#sx").value.trim()||null;majNav();};$("#sx").onchange=sauver;$("#sx").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();($("#suiv")||$("#rendre")).click();}};}
-    $("#ecoute").onclick=()=>{if(q.en)parlerEn(q.en);else parler(texteBrut($("#qq").innerHTML)+(q.type==="choix"?". Réponses : "+q.choix.join(", "):""));};
+    $("#ecoute").onclick=()=>{if(q.en)parlerEn(q.en);else direFile(morceaux($("#qq")).concat(q.type==="choix"?[["Réponses : "+q.choix.map(texteBrut).join(", "),"fr"]]:[]));};
     $("#drap").onclick=()=>{const k=ec.drap.indexOf(ec.i);if(k<0)ec.drap.push(ec.i);else ec.drap.splice(k,1);garder();sauver();const y=scrollY;aff();scrollTo(0,y);};
     if($("#eff"))$("#eff").onclick=()=>{ec.rep[ec.i]=null;sauver();const y=scrollY;aff();scrollTo(0,y);};
     main.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>aller2(+b.dataset.q));
@@ -1004,7 +1030,7 @@ function pointsExamens(cid){const out=[];S.examens.forEach(R=>{let pts=0,sur=0,d
 /* accès en lecture pour les tests automatiques */
 window.CIRE_EXAMEN={FMT,composerOfficiel,composerLibre,plat,ptsQ,deserE,serE,diagExamen};
 
-const VERSION="6.2.0";
+const VERSION="6.3.0";
 function bandeauMaj(){if($("#bandeauMaj"))return;const d=document.createElement("div");d.id="bandeauMaj";d.className="bandeau-maj";d.setAttribute("role","status");
   d.innerHTML=`<span>${typo("✨ Une nouvelle version est prête. Tes progrès sont gardés.")}</span><button id="bmOk">Mettre à jour</button><button id="bmNon" aria-label="Plus tard">✕</button>`;
   document.body.appendChild(d);document.body.classList.add("avec-bandeau");$("#bmOk").onclick=()=>{$("#bmOk").textContent="…";window.MAJ.appliquer();};$("#bmNon").onclick=()=>{d.remove();document.body.classList.remove("avec-bandeau");};}
